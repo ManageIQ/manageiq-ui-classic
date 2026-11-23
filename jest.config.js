@@ -55,6 +55,8 @@ module.exports = {
     '^angular-mocks$': resolveModule('angular/angular-mocks.js'), // bundled in @brickhouse-tech/angular-lts
     '^moment$': resolveModule('moment'), // fix moment-strftime peerDependency issue
     '@@ddf': '<rootDir>/app/javascript/forms/data-driven-form',
+    '^@@miq-redux/(.*)$': '<rootDir>/app/javascript/redux/$1', // lets plugin specs and components resolve the redux store/helpers
+    '^@@spec-helpers/(.*)$': '<rootDir>/app/javascript/spec/helpers/$1', // lets plugin specs reuse ui-classic test helpers
     '^react-markdown$': '<rootDir>/node_modules/react-markdown/react-markdown.min.js',
     '^temporal-polyfill/global$': '<rootDir>/node_modules/temporal-polyfill/global.js', // Jest's CJS transform can't handle ESM
   },
