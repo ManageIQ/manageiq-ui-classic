@@ -33,7 +33,7 @@ class VmInfraController < ApplicationController
 
     @vm_log_output = begin
       @record.fetch_live_logs(lines)
-    rescue => err
+    rescue StandardError => err
       "Unable to fetch VM logs: #{err.message}"
     end
 
