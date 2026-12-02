@@ -272,9 +272,6 @@ window.miqTreeExpandNode = function(treename, key) {
 }
 
 window.miqTreeExpandRecursive = function(treeId, fullNodeId) {
-  if (!treeId || !fullNodeId) {
-    return;
-  }
   var currId = '';
   var indexOfBox = treeId.indexOf('box');
   var splitNodeId = fullNodeId.split('_');
