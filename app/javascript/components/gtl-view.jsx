@@ -118,7 +118,7 @@ const isCurrentControllerOrPolicies = (url) => {
 const EXPAND_TREES = ['policy_tree', 'reports_tree'];
 const activateNodeSilently = (itemId) => {
   const treeId = angular.element('.collapse.in miq-tree-view').attr('name');
-  if (!EXPAND_TREES.includes(treeId)) {
+  if (treeId && !EXPAND_TREES.includes(treeId)) {
     miqTreeExpandRecursive(treeId, itemId);
   }
 };
