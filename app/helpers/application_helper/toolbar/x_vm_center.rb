@@ -198,12 +198,12 @@ class ApplicationHelper::Toolbar::XVmCenter < ApplicationHelper::Toolbar::Basic
           :klass => ApplicationHelper::Button::VmPerf
         ),
         button(
-          :vm_live_logs,
+          :vm_fetch_logs,
           'pficon pficon-catalog fa-lg',
-          N_('Fetch live OS logs via ManageIQ REST API'),
-          N_('Live OS Logs'),
-          :url       => "/vm_live_logs",
-          :url_parms => "?display=vm_live_logs",
+          N_('Fetch OS logs via ManageIQ REST API'),
+          N_('OS Logs'),
+          :url       => "/vm_fetch_logs",
+          :url_parms => "?display=vm_fetch_logs",
           :feature   => 'vm_fetch_logs'
         ),
       ]
