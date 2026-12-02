@@ -10532,10 +10532,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jquery@github:jquery-lts/jquery-security-patches#b7daebc7ebf8a07954ca7af13e2ee65640894f7a":
-  version: 2.2.5-sec
-  resolution: "jquery@https://github.com/jquery-lts/jquery-security-patches.git#commit=b7daebc7ebf8a07954ca7af13e2ee65640894f7a"
-  checksum: 10/69dc00d51cbcee88cfec9d96d2063da6035d6dd420ae57b9a110ab92b800826fed1512a521a6830e117cba4fe5bb5d1d7705b4e99adb968a418d886de380a906
+"jquery@github:jquery-lts/jquery-security-patches#728884b3dd2655c6b913bf643a84b81697414880":
+  version: 4.0.0-pre
+  resolution: "jquery@https://github.com/jquery-lts/jquery-security-patches.git#commit=728884b3dd2655c6b913bf643a84b81697414880"
+  checksum: 10/4657ae65f68475d866d7e61e5053cf5d0fa8cf82d311969fe722b1c58b4b0b02ec04130a67a2e2c6d52f30e2e4869304176c3d0080f614c4ac3dd9ffc09ea397
   languageName: node
   linkType: hard
 
@@ -11297,7 +11297,7 @@ __metadata:
     jed: "npm:^1.1.1"
     jest: "npm:~30.5.0"
     jest-environment-jsdom: "npm:~30.5.0"
-    jquery: "github:jquery-lts/jquery-security-patches#b7daebc7ebf8a07954ca7af13e2ee65640894f7a"
+    jquery: "github:jquery-lts/jquery-security-patches#728884b3dd2655c6b913bf643a84b81697414880"
     jquery-ui: "npm:~1.14.0"
     jquery-ujs: "npm:~1.2.2"
     jquery.hotkeys: "npm:~0.1.0"
