@@ -62,7 +62,7 @@
     "classnames": "~2.5.0",
     "codemirror": "~5.65.0",
     "d3": "^7.8.2",
-    "dompurify": "^3.4.16",
+    "dompurify": "^3.4.18",
     "jed": "^1.1.1",
     "jquery": "github:jquery-lts/jquery-security-patches#b7daebc7ebf8a07954ca7af13e2ee65640894f7a",
     "jquery-ui": "~1.14.0",
