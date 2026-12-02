@@ -40,6 +40,7 @@ const ACTION_TYPE_HOST_COMPILANCE_CHECK = 'host_check_compliance';
 const ACTION_TYPE_CONTAINER_COMPILANCE_CHECK =
   'container_image_check_compliance';
 const ACTION_TYPE_AUTOMATION_TASKS = 'automation_request';
+const FILTER_ITEM_ANSIBLE = 'Embedded Ansible';
 const ZONE_DEFAULT = 'Default Zone';
 const SYSTEM_OPTION_REQUEST = 'Request';
 const INITIAL_OBJECT_MESSAGE = 'create';
@@ -507,6 +508,14 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
 
       /* ===== Checking whether Reset button works ===== */
       selectConfigMenu(EDIT_SCHEDULE_CONFIG_OPTION);
+      // Validate reset & cancel buttons are disabled on load when filter item is null
+      cy.getFormButtonByTypeWithText({ buttonText: RESET_BUTTON_TEXT }).should(
+        'be.disabled'
+      );
+      cy.getFormButtonByTypeWithText({
+        buttonText: SAVE_BUTTON_TEXT,
+        buttonType: 'submit',
+      }).should('be.disabled');
       cy.getFormInputFieldByIdAndType({ inputId: 'description' })
         .clear()
         .type(EDITED_DESCRIPTION);
@@ -563,6 +572,49 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       /* ===== Queueing-up the schedule ===== */
       selectConfigMenu(QUEUE_SCHEDULE_CONFIG_OPTION);
       cy.expect_flash(flashClassMap.success, FLASH_MESSAGE_SCHEDULE_QUEUED);
+    });
+  });
+
+  describe('Validate reset & cancel button initial states in edit form when filter item is non-null', () => {
+    beforeEach(() => {
+      cy.appEval(`
+        FactoryBot.create(
+          :miq_schedule,
+          :name          => "${INITIAL_SCHEDULE_NAME}",
+          :description   => "${INITIAL_DESCRIPTION}",
+          :userid        => "admin",
+          :resource_type => "Vm",
+          :sched_action  => { :method => "vm_scan" },
+          :run_at        => {
+            :start_time => "2030-01-01 10:00:00 Z",
+            :tz         => "Hawaii",
+            :interval   => { :unit => "daily", :value => "1" }
+          },
+          :filter        => MiqExpression.new(
+            "=" => {
+              "field" => "Vm.ext_management_system-name",
+              "value" => "${FILTER_ITEM_ANSIBLE}"
+            }
+          )
+        )
+      `);
+      loginAndNavigateToSchedules();
+      clickScheduleItem(INITIAL_SCHEDULE_NAME);
+      selectConfigMenu(EDIT_SCHEDULE_CONFIG_OPTION);
+    });
+
+    it('Verify reset & cancel buttons are disabled on load', () => {
+      cy.getFormSelectFieldById({ selectId: 'filter_value' })
+        .should('be.visible')
+        .and('be.enabled')
+        .and('have.value', FILTER_ITEM_ANSIBLE);
+      cy.getFormButtonByTypeWithText({ buttonText: RESET_BUTTON_TEXT }).should(
+        'be.disabled'
+      );
+      cy.getFormButtonByTypeWithText({
+        buttonText: SAVE_BUTTON_TEXT,
+        buttonType: 'submit',
+      }).should('be.disabled');
     });
   });
 
