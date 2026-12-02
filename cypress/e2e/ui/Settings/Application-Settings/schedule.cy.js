@@ -462,6 +462,14 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       });
 
       selectConfigMenu(EDIT_SCHEDULE_CONFIG_OPTION);
+      // Ensure submit & reset buttons remain disabled in edit mode when filter-item is null
+      cy.getFormButtonByTypeWithText({
+        buttonText: SAVE_BUTTON_TEXT,
+        buttonType: 'submit',
+      }).should('be.disabled');
+      cy.getFormButtonByTypeWithText({
+        buttonText: RESET_BUTTON_TEXT,
+      }).should('be.disabled');
       cy.getFormInputFieldByIdAndType({ inputId: 'name' })
         .clear()
         .type(EDITED_SCHEDULE_NAME);

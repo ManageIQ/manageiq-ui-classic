@@ -85,6 +85,9 @@ export const targetField = (data: FormState): SelectType => ({
   options: data.options.target,
   initializeOnMount: true,
   initialValue: data.filterValue,
+  // The server sends `null` when there is no filter value, while initializeOnMount writes '' and the select can clear to undefined.
+  // Treat all empty values (null/undefined/'') as equal so the form is not marked dirty on load.
+  FieldProps: { isEqual: (a, b) => (a ?? '') === (b ?? '') },
 });
 
 export const zoneField = (data: FormState): SelectType => ({
