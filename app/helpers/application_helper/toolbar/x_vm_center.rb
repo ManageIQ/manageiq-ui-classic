@@ -197,6 +197,15 @@ class ApplicationHelper::Toolbar::XVmCenter < ApplicationHelper::Toolbar::Basic
           N_('Chargeback Preview'),
           :klass => ApplicationHelper::Button::VmPerf
         ),
+        button(
+          :vm_fetch_logs,
+          'pficon pficon-catalog fa-lg',
+          N_('Fetch OS logs via ManageIQ REST API'),
+          N_('OS Logs'),
+          :url       => "/vm_fetch_logs",
+          :url_parms => "?display=vm_fetch_logs",
+          :feature   => 'vm_fetch_logs'
+        ),
       ]
     ),
   ])

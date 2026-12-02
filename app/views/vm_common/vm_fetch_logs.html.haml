@@ -1,0 +1,10 @@
+#main-div
+  %h3
+    = _("OS Logs for %{name}") % {:name => @record.name}
+    .pull-right
+      %a.btn.btn-primary{ :href => "/vm_infra/vm_fetch_logs/#{@record.id}" }
+        = _("Refresh")
+      %a.btn.btn-default{ :href => "/vm_infra/show/#{@record.id}" }
+        = _("Back to VM Summary")
+  %pre.pre-scrollable
+    = @vm_log_output.presence || _("No logs returned. Ensure the VM is on.")
