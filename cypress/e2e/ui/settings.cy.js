@@ -51,4 +51,16 @@ describe('Settings > My Settings', () => {
     cy.login();
     cy.url().should('include', '/utilization');
   });
+
+  after(() => {
+    cy.login();
+    interceptUserSettingsLoad('userSettingsCleanup');
+    cy.changeSelect('display.startpage', 'Overview / Dashboard');
+    cy.intercept('PATCH', '/api/users/*').as('settingsCleanupUpdate');
+    cy.getFormButtonByTypeWithText({
+      buttonText: 'Save',
+      buttonType: 'submit',
+    }).click();
+    cy.wait('@settingsCleanupUpdate');
+  });
 });
