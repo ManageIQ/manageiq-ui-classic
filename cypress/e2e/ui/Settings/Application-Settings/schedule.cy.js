@@ -11,6 +11,7 @@ const DESCRIPTION_FIELD_LABEL = 'Description';
 const ACTIVE_CHECKBOX_FIELD_LABEL = 'Active';
 const ACTION_TYPE_FIELD_LABEL = 'Action';
 const FILTER_TYPE_FIELD_LABEL = 'Filter';
+const FILTER_ITEM_FIELD_LABEL = 'Filter Item';
 const ZONE_FIELD_LABEL = 'Zone';
 const OBJECT_DETAILS_SUB_HEADER = 'Object Details';
 const SYSTEM_FIELD_LABEL = 'System/Process';
@@ -40,6 +41,8 @@ const ACTION_TYPE_HOST_COMPILANCE_CHECK = 'host_check_compliance';
 const ACTION_TYPE_CONTAINER_COMPILANCE_CHECK =
   'container_image_check_compliance';
 const ACTION_TYPE_AUTOMATION_TASKS = 'automation_request';
+const FILTER_TYPE_ALL = 'all';
+const FILTER_TYPE_EMS = 'ems';
 const FILTER_ITEM_ANSIBLE = 'Embedded Ansible';
 const ZONE_DEFAULT = 'Default Zone';
 const SYSTEM_OPTION_REQUEST = 'Request';
@@ -91,6 +94,23 @@ const BROWSER_ALERT_DELETE_CONFIRM_TEXT = 'removed';
 
 function selectConfigMenu(menuOption) {
   return cy.toolbar(CONFIG_TOOLBAR_BUTTON, menuOption);
+}
+
+/**
+ *  Assert selecting any option other than "All" from "Filter" dropdown does not hide the "Filter Item" dropdown
+ */
+function assertFilterValueDropdown() {
+  cy.getFormSelectFieldById({ selectId: 'filter_typ' }).select(FILTER_TYPE_EMS);
+  cy.getFormLabelByForAttribute({ forValue: 'filter_value' })
+    .should('be.visible')
+    .and('contain.text', FILTER_ITEM_FIELD_LABEL);
+  cy.getFormSelectFieldById({ selectId: 'filter_value' })
+    .should('be.visible')
+    .and('be.enabled');
+  cy.getFormSelectFieldById({ selectId: 'filter_typ' }).select(FILTER_TYPE_ALL);
+  cy.getFormSelectFieldById({ selectId: 'filter_value' }).should(
+    'not.be.visible'
+  );
 }
 
 function addSchedule() {
@@ -209,6 +229,7 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
         .and('be.enabled');
+      assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_TEMPLATE_ANALYSIS,
       );
@@ -218,6 +239,7 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
         .and('be.enabled');
+      assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_HOST_ANALYSIS,
       );
@@ -227,6 +249,7 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
         .and('be.enabled');
+      assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_CONTAINER_ANALYSIS,
       );
@@ -236,6 +259,7 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
         .and('be.enabled');
+      assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_CLUSTER_ANALYSIS,
       );
@@ -245,6 +269,7 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
         .and('be.enabled');
+      assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_DATA_STORE_ANALYSIS,
       );
@@ -254,6 +279,7 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
         .and('be.enabled');
+      assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_VM_COMPILANCE_CHECK,
       );
@@ -263,6 +289,7 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
         .and('be.enabled');
+      assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_HOST_COMPILANCE_CHECK,
       );
@@ -272,6 +299,7 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
         .and('be.enabled');
+      assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_CONTAINER_COMPILANCE_CHECK,
       );
@@ -281,6 +309,7 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
         .and('be.enabled');
+      assertFilterValueDropdown();
 
       /* ===== Selecting "Automation Tasks" option from "Action" dropdown should show Zone, Object details & Object fields ===== */
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
