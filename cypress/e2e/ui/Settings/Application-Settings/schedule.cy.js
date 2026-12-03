@@ -227,7 +227,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
         .and('contain.text', FILTER_TYPE_FIELD_LABEL);
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
-        .and('be.enabled');
+        .and('be.enabled')
+        .and('have.value', FILTER_TYPE_ALL);
       assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_TEMPLATE_ANALYSIS,
@@ -237,7 +238,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
         .and('contain.text', FILTER_TYPE_FIELD_LABEL);
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
-        .and('be.enabled');
+        .and('be.enabled')
+        .and('have.value', FILTER_TYPE_ALL);
       assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_HOST_ANALYSIS,
@@ -247,7 +249,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
         .and('contain.text', FILTER_TYPE_FIELD_LABEL);
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
-        .and('be.enabled');
+        .and('be.enabled')
+        .and('have.value', FILTER_TYPE_ALL);
       assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_CONTAINER_ANALYSIS,
@@ -257,7 +260,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
         .and('contain.text', FILTER_TYPE_FIELD_LABEL);
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
-        .and('be.enabled');
+        .and('be.enabled')
+        .and('have.value', FILTER_TYPE_ALL);
       assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_CLUSTER_ANALYSIS,
@@ -267,7 +271,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
         .and('contain.text', FILTER_TYPE_FIELD_LABEL);
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
-        .and('be.enabled');
+        .and('be.enabled')
+        .and('have.value', FILTER_TYPE_ALL);
       assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_DATA_STORE_ANALYSIS,
@@ -277,7 +282,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
         .and('contain.text', FILTER_TYPE_FIELD_LABEL);
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
-        .and('be.enabled');
+        .and('be.enabled')
+        .and('have.value', FILTER_TYPE_ALL);
       assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_VM_COMPILANCE_CHECK,
@@ -287,7 +293,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
         .and('contain.text', FILTER_TYPE_FIELD_LABEL);
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
-        .and('be.enabled');
+        .and('be.enabled')
+        .and('have.value', FILTER_TYPE_ALL);
       assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_HOST_COMPILANCE_CHECK,
@@ -297,7 +304,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
         .and('contain.text', FILTER_TYPE_FIELD_LABEL);
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
-        .and('be.enabled');
+        .and('be.enabled')
+        .and('have.value', FILTER_TYPE_ALL);
       assertFilterValueDropdown();
       cy.getFormSelectFieldById({ selectId: 'action_typ' }).select(
         ACTION_TYPE_CONTAINER_COMPILANCE_CHECK,
@@ -307,7 +315,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
         .and('contain.text', FILTER_TYPE_FIELD_LABEL);
       cy.getFormSelectFieldById({ selectId: 'filter_typ' })
         .should('be.visible')
-        .and('be.enabled');
+        .and('be.enabled')
+        .and('have.value', FILTER_TYPE_ALL);
       assertFilterValueDropdown();
 
       /* ===== Selecting "Automation Tasks" option from "Action" dropdown should show Zone, Object details & Object fields ===== */

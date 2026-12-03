@@ -96,7 +96,8 @@ export const actionChange = (
   value: string,
   filterOptions: FilterOptionType[],
   setData: Dispatch<SetStateAction<FormState>>,
-  data: FormState
+  data: FormState,
+  changeFormValue?: (name: string, value: string) => void
 ): void => {
   data.initialValues.action_typ = value;
   if (isAutomation(value)) {
@@ -129,6 +130,10 @@ export const actionChange = (
     });
   } else {
     data.initialValues.filter_typ = scheduleConst.all;
+    data.filterValue = '';
+    // Reset the live Filter value, otherwise it keeps the previous selection while the Filter Item stays hidden.
+    changeFormValue?.('filter_typ', scheduleConst.all);
+    changeFormValue?.('filter_value', '');
     setData({
       ...data,
       displayFields: {
@@ -141,6 +146,7 @@ export const actionChange = (
       options: {
         ...data.options,
         subAction: getSubActionOptions(value, filterOptions),
+        target: [],
       },
     });
   }
