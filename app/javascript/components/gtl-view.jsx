@@ -116,8 +116,9 @@ const isCurrentControllerOrPolicies = (url) => {
 };
 
 const EXPAND_TREES = ['policy_tree', 'reports_tree'];
-const activateNodeSilently = (itemId) => {
-  const treeId = angular.element('.collapse.in miq-tree-view').attr('name');
+const activateNodeSilently = (activeTree, itemId) => {
+  // Prefer the active tree from the server, the open accordion panel is not reliable while it is transitioning.
+  const treeId = activeTree || angular.element('.collapse.in miq-tree-view').attr('name');
   if (!EXPAND_TREES.includes(treeId)) {
     miqTreeExpandRecursive(treeId, itemId);
   }
@@ -464,7 +465,7 @@ const GtlView = ({
       let itemId = item.id;
       if (_.isString(targetUrl) && targetUrl.indexOf('?id=') !== -1) {
         itemId = constructSuffixForTreeUrl(showUrl, activeTree, item);
-        activateNodeSilently(itemId);
+        activateNodeSilently(activeTree, itemId);
       }
 
       // Seems to be related to Foreman configured systems unassigned config. profiles.

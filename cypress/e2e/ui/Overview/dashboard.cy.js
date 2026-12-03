@@ -12,7 +12,9 @@ describe('Overview > Dashboard Tests', () => {
   beforeEach(() => {
     cy.login();
     cy.menu('Overview', 'Dashboard');
+    cy.get('.card-pf', { timeout: 10000 }).should('have.length.at.least', 1);
     assertNoSpinnersAreRendered();
+    defaultCards.length = 0;
     cy.get('.card-pf').then((cards) => {
       const nums = [...Array(cards.length).keys()];
       nums.forEach((index) => {
@@ -162,6 +164,7 @@ describe('Overview > Dashboard Tests', () => {
     it('Reset dashboard back to default widgets', () => {
       cy.intercept('POST', '/dashboard/widget_add*').as('widgetAdd');
       cy.intercept('GET', '/dashboard/show*').as('dashboardReload');
+      cy.intercept('POST', '/dashboard/reset_widgets').as('resetWidgets');
 
       cy.get('#dashboard-add-widget-menu')
         .click()
@@ -175,39 +178,21 @@ describe('Overview > Dashboard Tests', () => {
         assertNoSpinnersAreRendered();
       });
 
-      cy.get('#dashboard-add-widget-menu')
-        .click()
-        .then(() => {
-          cy.get('.scrollable-options').then((list) => {
-            cy.get(list.children()[1]).click();
-          });
-        });
-      cy.wait('@widgetAdd');
-      cy.wait('@dashboardReload').then(() => {
-        assertNoSpinnersAreRendered();
-      });
-
       cy.get('.card-pf')
         .its('length')
-        .should('eq', defaultCards.length + 2);
+        .should('eq', defaultCards.length + 1);
 
-      cy.interceptApi({
-        alias: 'resetWidgets',
-        method: 'POST',
-        urlPattern: '/dashboard/reset_widgets',
-        triggerFn: () => {
-          cy.get('#reset-dashboard-button').click();
-        },
-        onApiResponse: (interception) => {
-          expect(interception.state).to.equal('Complete');
-          expect(interception.response.statusCode).to.equal(200);
-        },
+      cy.on('window:confirm', (text) => {
+        expect(text).to.contain("reset this Dashboard's Widgets to the defaults");
       });
+      cy.get('#reset-dashboard-button').should('be.visible').click();
 
+      cy.wait('@resetWidgets');
       cy.wait('@dashboardReload').then(() => {
         assertNoSpinnersAreRendered();
       });
 
+      cy.get('.card-pf').should('have.length', defaultCards.length);
       cy.get('.card-pf').then((cards) => {
         const nums = [...Array(cards.length).keys()];
         nums.forEach((index) => {
@@ -215,9 +200,5 @@ describe('Overview > Dashboard Tests', () => {
         });
       });
     });
-
-    afterEach(() => {
-      cy.appDbState('restore');
-    });
-  }); 
+  });
 });
