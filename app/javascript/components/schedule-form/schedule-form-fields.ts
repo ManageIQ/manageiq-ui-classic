@@ -54,16 +54,24 @@ export const actionField = (
   filterOptions: FilterOptionType[],
   setData: Dispatch<SetStateAction<FormState>>,
   data: FormState
-): SelectType => ({
-  component: componentTypes.SELECT,
-  id: 'action',
-  name: 'action_typ',
-  label: __('Action'),
-  initialValue: 'vm',
-  onChange: (value) => actionChange(value as string, filterOptions, setData, data),
-  isRequired: true,
-  options: restructureOptions(actionOptions),
-});
+): SelectType => {
+  // `onChange` only receives the value, so capture the form's `change` from `resolveProps` to reset the Filter.
+  let changeFormValue: ((name: string, value: string) => void) | undefined;
+  return {
+    component: componentTypes.SELECT,
+    id: 'action',
+    name: 'action_typ',
+    label: __('Action'),
+    initialValue: 'vm',
+    onChange: (value) => actionChange(value as string, filterOptions, setData, data, changeFormValue),
+    resolveProps: (_props, _field, formOptions) => {
+      changeFormValue = formOptions.change;
+      return {};
+    },
+    isRequired: true,
+    options: restructureOptions(actionOptions),
+  };
+};
 
 export const filterField = (setData: Dispatch<SetStateAction<FormState>>, data: FormState): SelectType => ({
   component: componentTypes.SELECT,
@@ -81,6 +89,8 @@ export const targetField = (data: FormState): SelectType => ({
   id: 'filter_value',
   name: 'filter_value',
   label: __('Filter Item'),
+  includeEmpty: true,
+  placeholder: __('<Choose>'),
   hideField: data.displayFields.target,
   options: data.options.target,
   initializeOnMount: true,
