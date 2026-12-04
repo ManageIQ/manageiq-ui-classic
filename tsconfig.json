@@ -29,5 +29,5 @@
   // Limit scope to app/javascript for IDE - without this, tsc would scan all .ts/.tsx files
   // For webpack builds: tsconfig.webpack.json extends this and overrides include with plugin paths (auto-generated)
   "include": ["app/javascript/**/*"],
-  "exclude": ["**/*.spec.ts", "**/*.spec.tsx"]
+  "exclude": ["app/javascript/spec/**", "**/*.test.js"]
 }
