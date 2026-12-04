@@ -16,10 +16,10 @@ describe('Settings > My Settings', () => {
   it('Saves the start page setting', () => {
     cy.getFormInputFieldByIdAndType({ inputId: 'display.startpage' }).then(
       (value) => {
-        expect(value[0].value).to.be.oneOf(['', 'Overview / Utilization']);
+        expect(value[0].value).to.be.oneOf(['', 'Overview / Dashboard', 'Overview / Utilization']);
       }
     );
-    cy.changeSelect('display.startpage', 'Overview / Dashboard');
+    cy.changeSelect('display.startpage', 'Overview / Utilization');
     cy.intercept('PATCH', '/api/users/*').as('settingsUpdate');
     cy.getFormButtonByTypeWithText({
       buttonText: 'Save',
@@ -31,14 +31,14 @@ describe('Settings > My Settings', () => {
     cy.get('[name="general-subform"] > :nth-child(2) > .cds--select');
     cy.menu('Logout');
     cy.login();
-    cy.url().should('include', '/dashboard');
+    cy.url().should('include', '/utilization');
 
     interceptUserSettingsLoad('userSettingsReload');
     cy.getFormInputFieldByIdAndType({ inputId: 'display.startpage' }).should(
       'have.value',
-      'Overview / Dashboard'
+      'Overview / Utilization'
     );
-    cy.changeSelect('display.startpage', 'Overview / Utilization');
+    cy.changeSelect('display.startpage', 'Overview / Dashboard');
     cy.intercept('PATCH', '/api/users/*').as('settingsUpdate');
     cy.getFormButtonByTypeWithText({
       buttonText: 'Save',
@@ -49,18 +49,10 @@ describe('Settings > My Settings', () => {
     cy.get('[name="general-subform"] > :nth-child(2) > .cds--select');
     cy.menu('Logout');
     cy.login();
-    cy.url().should('include', '/utilization');
+    cy.url().should('include', '/dashboard');
   });
 
-  after(() => {
-    cy.login();
-    interceptUserSettingsLoad('userSettingsCleanup');
-    cy.changeSelect('display.startpage', 'Overview / Dashboard');
-    cy.intercept('PATCH', '/api/users/*').as('settingsCleanupUpdate');
-    cy.getFormButtonByTypeWithText({
-      buttonText: 'Save',
-      buttonType: 'submit',
-    }).click();
-    cy.wait('@settingsCleanupUpdate');
+  afterEach(() => {
+    cy.appDbState('restore');
   });
 });

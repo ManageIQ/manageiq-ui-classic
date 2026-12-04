@@ -63,17 +63,28 @@ Cypress.Commands.add(
   'expect_browser_confirm_with_text',
   ({ confirmTriggerFn, containsText, proceed = true }) => {
     let alertTriggered = false;
-    cy.once('window:confirm', (actualText) => {
-      alertTriggered = true;
+    let actualText;
+    // Stub window.confirm instead of listening for 'window:confirm'. In headless Chrome the native
+    // dialog is not dismissed by the event handler, which blocks the page and hangs the run.
+    cy.window().then((win) => {
+      if (win.confirm.restore) {
+        win.confirm.restore();
+      }
+      cy.stub(win, 'confirm').callsFake((text) => {
+        alertTriggered = true;
+        actualText = text;
+        return proceed; // true = OK, false = Cancel
+      });
+    });
+    // Fires the event that triggers the confirm dialog
+    confirmTriggerFn();
+    // Not chained off the trigger: confirming can reload the page, detaching the clicked element
+    cy.then(() => {
+      expect(alertTriggered, 'Expected browser confirm alert to be triggered')
+        .to.be.true;
       if (containsText) {
         expect(actualText.toLowerCase()).to.include(containsText.toLowerCase());
       }
-      return proceed; // true = OK, false = Cancel
-    });
-    // Fires the event that triggers the confirm dialog
-    confirmTriggerFn().then(() => {
-      expect(alertTriggered, 'Expected browser confirm alert to be triggered')
-        .to.be.true;
     });
   }
 );

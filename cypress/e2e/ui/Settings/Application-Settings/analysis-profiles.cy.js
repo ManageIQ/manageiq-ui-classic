@@ -285,8 +285,9 @@ describe('Settings Analysis Profile', () => {
       cy.contains('button[type="submit"]', 'Add').click();
       cy.expect_flash(flashClassMap.success, 'Analysis Profile');
       cy.contains('Profile to Delete').click();
-      cy.toolbar('Configuration', 'Delete this Analysis Profile');
-      cy.on('window:confirm', () => true);
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Delete this Analysis Profile'),
+      });
       cy.expect_flash(flashClassMap.success, 'delete');
     });
   });

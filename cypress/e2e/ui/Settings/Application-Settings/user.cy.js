@@ -397,7 +397,10 @@ describe('Settings > Application Settings > Users', () => {
         FULL_NAME_FOR_EDIT_TEST,
       ]);
 
-      selectToolbarOption({ option: 'Delete this User' });
+      cy.expect_browser_confirm_with_text({
+        containsText: 'delete this User',
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Delete this User'),
+      });
       cy.expect_flash(flashClassMap.success, 'delete');
 
       // Verify that the user was deleted from the table
@@ -518,6 +521,8 @@ describe('Settings > Application Settings > Users', () => {
         onApiResponse: (interception) =>
           expect(interception.response.statusCode).to.equal(200),
       });
+      // Wait for the form to close, otherwise logging out prompts "Abandon changes?" and blocks headless Chrome
+      cy.get('button[type="submit"]').should('not.exist');
 
       // Logout of admin user and login to the new user account and logout again
       cy.menu(LOGOUT_MENU_OPTION);
@@ -550,7 +555,10 @@ describe('Settings > Application Settings > Users', () => {
       });
 
       // Click the delete user button for the copied user
-      selectToolbarOption({ option: 'Delete this User' });
+      cy.expect_browser_confirm_with_text({
+        containsText: 'delete this User',
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Delete this User'),
+      });
       cy.expect_flash(flashClassMap.success, 'delete');
       // Verify that the user was deleted from the table
       cy.get('.miq-data-table table tbody tr').should(
@@ -575,7 +583,10 @@ describe('Settings > Application Settings > Users', () => {
       });
 
       // Click the delete user button for the new user
-      selectToolbarOption({ option: 'Delete this User' });
+      cy.expect_browser_confirm_with_text({
+        containsText: 'delete this User',
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Delete this User'),
+      });
       cy.expect_flash(flashClassMap.success, 'delete');
       // Verify that the user was deleted from the table
       cy.get('.miq-data-table table tbody tr').should(
@@ -798,7 +809,7 @@ describe('Settings > Application Settings > Users', () => {
       // Click the edit user button
       selectToolbarOption({ option: 'Edit this User' });
       cy.expect_explorer_title('Editing User');
-      cy.get('.export-spinner').should('not.exist');;
+      cy.get('.export-spinner').should('not.exist');
 
       // Enter new matching passwords and click the submit button
       cy.get(EDIT_PASSWORD_BUTTON).click();

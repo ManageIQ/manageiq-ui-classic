@@ -175,7 +175,9 @@ describe('Rates', () => {
       rows[9] = ['Network I/O', ['Used Network I/O', 'Network I/O Used'], ['0.0'], ['Infinity'], ['0.5'], ['0.0'], `${currency} / Hour / KBps`];
       cy.expect_rates_table(headers, rows);
     }).then(() => {
-      cy.toolbar('Configuration', 'Remove from the VMDB');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove from the VMDB'),
+      });
       cy.gtlGetRows([1]).then((rows) => {
         rows.forEach((row) => {
           expect(row).to.not.eq('Cypress test compute chargeback rates edit');
@@ -252,7 +254,9 @@ describe('Rates', () => {
       rows[3] = ['Storage', ['Used Disk Storage', 'Storage Used'], ['0.0', '10000.0'], ['10000.0', 'Infinity'], ['0.0', '0.0'], ['2.0', '0.0'], `${currency} / Hour / GB`];
       cy.expect_rates_table(headers, rows);
     }).then(() => {
-      cy.toolbar('Configuration', 'Remove from the VMDB');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove from the VMDB'),
+      });
       cy.gtlGetRows([1]).then((rows) => {
         rows.forEach((row) => {
           expect(row).to.not.eq('Cypress test storage chargeback rates edit');
@@ -277,7 +281,11 @@ describe('Rates', () => {
       rows[3] = ['Storage', ['Used Disk Storage', 'Storage Used'], ['0.0'], ['Infinity'], ['0.0'], ['2.0'],  '$ [United States Dollar] / Hour / GB'];
       cy.expect_rates_table(headers, rows);
 
-      cy.toolbar('Configuration', 'Remove from the VMDB');
+      cy.expect_browser_confirm_with_text({
+
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove from the VMDB'),
+
+      });
       cy.gtlGetRows([1]).then((rows) => {
         rows.forEach((row) => {
           expect(row).to.not.eq('copy of default');

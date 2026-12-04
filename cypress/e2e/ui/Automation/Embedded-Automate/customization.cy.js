@@ -30,8 +30,11 @@ describe('Automation > Embedded Automate > Customization', () => {
       cy.getFormSelectFieldById({ selectId: 'dialog_type' }).select('Configured System Provision');
       cy.get('[class="CodeMirror-lines"]').type(':Buttons');
       cy.getFormButtonByTypeWithText({ buttonText: 'Add', buttonType: 'submit' }).click();
+      // The form submit redirects back to the explorer, wait for the form to go away
+      cy.get('.dialog-provision-form').should('not.exist');
 
       // check correct data is displaying
+      cy.contains('li.list-group-item', 'Test Description').should('be.visible');
       cy.selectAccordionItem(['All Dialogs', 'Configured System Provision', 'Test Description']);
       cy.get('.miq_ae_customization_summary').contains('Test User');
       cy.get('.miq_ae_customization_summary').contains('Test Description');
@@ -52,9 +55,13 @@ describe('Automation > Embedded Automate > Customization', () => {
       cy.get('[class="CodeMirror-code"]').contains('---');
       cy.get('[class="CodeMirror-code"]').contains(':Buttons');
       cy.getFormButtonByTypeWithText({ buttonText: 'Cancel' }).click();
+      // Cancel redirects the whole page, wait for it before stubbing confirm on the new window
+      cy.get('.dialog-provision-form').should('not.exist');
 
       // clean up
-      cy.toolbar('Configuration', 'Remove Dialog');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove Dialog'),
+      });
       cy.expect_flash(flashClassMap.success, 'delete');
     });
 
@@ -66,8 +73,11 @@ describe('Automation > Embedded Automate > Customization', () => {
       cy.getFormSelectFieldById({ selectId: 'dialog_type' }).select('Configured System Provision');
       cy.get('[class="CodeMirror-lines"]').type('\nreturn null;');
       cy.getFormButtonByTypeWithText({ buttonText: 'Add', buttonType: 'submit' }).click();
+      // The form submit redirects back to the explorer, wait for the form to go away
+      cy.get('.dialog-provision-form').should('not.exist');
 
       // check correct data is displaying
+      cy.contains('li.list-group-item', 'Test Description').should('be.visible');
       cy.selectAccordionItem(['All Dialogs', 'Configured System Provision', 'Test Description']);
       cy.get('.miq_ae_customization_summary').contains('Test User');
       cy.get('.miq_ae_customization_summary').contains('Test Description');
@@ -91,7 +101,9 @@ describe('Automation > Embedded Automate > Customization', () => {
       cy.get('[class="CodeMirror-code"]').contains('return 1');
 
       // clean up
-      cy.toolbar('Configuration', 'Remove Dialog');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove Dialog'),
+      });
       cy.expect_flash(flashClassMap.success, 'delete');
     });
 
@@ -103,6 +115,8 @@ describe('Automation > Embedded Automate > Customization', () => {
       cy.getFormSelectFieldById({ selectId: 'dialog_type' }).select('Configured System Provision');
       cy.get('[class="CodeMirror-lines"]').type('\nreturn null;');
       cy.getFormButtonByTypeWithText({ buttonText: 'Add', buttonType: 'submit' }).click();
+      // The form submit redirects back to the explorer, wait for the form to go away
+      cy.get('.dialog-provision-form').should('not.exist');
 
       // check correct data is displaying
       cy.get('.miq_ae_customization_summary').contains('Test User');
@@ -117,13 +131,17 @@ describe('Automation > Embedded Automate > Customization', () => {
       cy.get('.miq_ae_customization_summary').contains('Copy of Test User');
 
       // clean up
-      cy.toolbar('Configuration', 'Remove Dialog');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove Dialog'),
+      });
       cy.expect_flash(flashClassMap.success, 'delete');
 
       cy.expect_explorer_title('Configured System Provision Dialogs');
       cy.selectAccordionItem(['All Dialogs', 'Configured System Provision', 'Test Description']);
       cy.get('.miq_ae_customization_summary').contains('Test User');
-      cy.toolbar('Configuration', 'Remove Dialog');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove Dialog'),
+      });
       cy.expect_flash(flashClassMap.success, 'delete');
     });
   });
