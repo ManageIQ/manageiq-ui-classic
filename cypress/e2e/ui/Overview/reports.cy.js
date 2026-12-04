@@ -518,7 +518,10 @@ describe('Overview > Reports Tests', () => {
       });
 
       // Delete the schedule
-      cy.toolbar('Configuration', 'Delete this Schedule');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Delete this Schedule'),
+      });
+      cy.expect_flash(flashClassMap.success);
     });
   });
 });
