@@ -1,6 +1,6 @@
 /* eslint-disable no-undef */
 const { defineConfig } = require('cypress');
-const cypressFailFast = require('cypress-fail-fast/plugin');
+// const cypressFailFast = require('cypress-fail-fast/plugin');
 const fs = require('fs');
 const path = require('path');
 
@@ -31,8 +31,8 @@ module.exports = defineConfig({
     setupNodeEvents(on, config) {
       // In CI, skip the remaining tests in the run after the first failure (after retries are
       // exhausted) to save time. Disabled elsewhere so developers can see multiple failures at once.
-      config.expose = { ...config.expose, failFastEnabled: !!process.env.CI };
-      cypressFailFast(on, config);
+      // config.expose = { ...config.expose, failFastEnabled: !!process.env.CI };
+      // cypressFailFast(on, config);
 
       // Check for Cypress build marker
       const markerPath = path.resolve(__dirname, 'tmp/.cypress-build-marker');
