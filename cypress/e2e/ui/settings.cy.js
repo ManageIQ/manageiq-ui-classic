@@ -8,9 +8,32 @@ describe('Settings > My Settings', () => {
     });
   };
 
+  // Saving reloads the page. Until the reload finishes the old form is still dirty, so logging out
+  // opens a native "Abandon changes?" confirm that hangs headless Chrome. Wait for the reload and
+  // for the fresh form to render before continuing.
+  const saveAndWaitForReload = () => {
+    cy.window().then((win) => {
+      win.beforeSaveReloadMarker = true;
+    });
+    cy.intercept('PATCH', '/api/users/*').as('settingsUpdate');
+    cy.getFormButtonByTypeWithText({
+      buttonText: 'Save',
+      buttonType: 'submit',
+    }).click();
+    cy.wait('@settingsUpdate').its('response.statusCode').should('eq', 200);
+    cy.window().should((win) => {
+      expect(win.beforeSaveReloadMarker).to.be.undefined;
+    });
+    cy.get('[name="general-subform"] > :nth-child(2) > .cds--select');
+  };
+
   beforeEach(() => {
     cy.login();
     interceptUserSettingsLoad();
+  });
+
+  afterEach(() => {
+    cy.appDbState('restore');
   });
 
   it('Saves the start page setting', () => {
@@ -20,15 +43,8 @@ describe('Settings > My Settings', () => {
       }
     );
     cy.changeSelect('display.startpage', 'Overview / Utilization');
-    cy.intercept('PATCH', '/api/users/*').as('settingsUpdate');
-    cy.getFormButtonByTypeWithText({
-      buttonText: 'Save',
-      buttonType: 'submit',
-    }).click();
-    cy.wait('@settingsUpdate').its('response.statusCode').should('eq', 200);
+    saveAndWaitForReload();
 
-    // Wait for page to load before clicking log out to prevent errors
-    cy.get('[name="general-subform"] > :nth-child(2) > .cds--select');
     cy.menu('Logout');
     cy.login();
     cy.url().should('include', '/utilization');
@@ -39,20 +55,10 @@ describe('Settings > My Settings', () => {
       'Overview / Utilization'
     );
     cy.changeSelect('display.startpage', 'Overview / Dashboard');
-    cy.intercept('PATCH', '/api/users/*').as('settingsUpdate');
-    cy.getFormButtonByTypeWithText({
-      buttonText: 'Save',
-      buttonType: 'submit',
-    }).click();
-    cy.wait('@settingsUpdate').its('response.statusCode').should('eq', 200);
+    saveAndWaitForReload();
 
-    cy.get('[name="general-subform"] > :nth-child(2) > .cds--select');
     cy.menu('Logout');
     cy.login();
     cy.url().should('include', '/dashboard');
-  });
-
-  afterEach(() => {
-    cy.appDbState('restore');
   });
 });
