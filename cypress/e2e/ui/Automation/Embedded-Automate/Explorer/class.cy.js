@@ -68,7 +68,9 @@ describe('Automation > Embedded Automate > Explorer', () => {
       cy.getFormButtonByTypeWithText({ buttonText: 'Cancel' }).click();
 
       // Removes class
-      cy.toolbar('Configuration', 'Remove this Class');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove this Class'),
+      });
 
       // Verify that the class was removed
       cy.expect_flash(flashClassMap.success, 'delete');
@@ -145,7 +147,9 @@ describe('Automation > Embedded Automate > Explorer', () => {
       cy.get(':nth-child(5) > .content_value').contains('0');
 
       // Removes class
-      cy.toolbar('Configuration', 'Remove this Class');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove this Class'),
+      });
 
       // Verify that the class was removed
       cy.expect_flash(flashClassMap.success, 'delete');
@@ -154,7 +158,9 @@ describe('Automation > Embedded Automate > Explorer', () => {
       cy.selectAccordionItem(['Datastore', 'TestDomain', 'TestNameSpace', /Test Class 0/]);
 
       // Removes class
-      cy.toolbar('Configuration', 'Remove this Class');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove this Class'),
+      });
 
       // Verify that the class was removed
       cy.expect_flash(flashClassMap.success, 'delete');
@@ -212,7 +218,9 @@ describe('Automation > Embedded Automate > Explorer', () => {
       cy.get(':nth-child(5) > .content_value').contains('0');
 
       // Removes class
-      cy.toolbar('Configuration', 'Remove this Class');
+      cy.expect_browser_confirm_with_text({
+        confirmTriggerFn: () => cy.toolbar('Configuration', 'Remove this Class'),
+      });
 
       // Verify that the class was removed
       cy.expect_flash(flashClassMap.success, 'delete');

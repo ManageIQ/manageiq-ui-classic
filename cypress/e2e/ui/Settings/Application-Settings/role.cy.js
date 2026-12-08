@@ -53,6 +53,13 @@ function selectToolbarOption({ toolbar = 'Configuration', option }) {
   cy.toolbar(toolbar, option);
 }
 
+function deleteRole() {
+  cy.expect_browser_confirm_with_text({
+    containsText: 'delete this Role',
+    confirmTriggerFn: () => cy.toolbar('Configuration', 'Delete this Role'),
+  });
+}
+
 function navigateToRoles() {
   cy.menu(SETTINGS_MENU_OPTION, APP_SETTINGS_MENU_OPTION);
   cy.accordion(ACCESS_CONTROL_ACCORDION_LABEL);
@@ -163,6 +170,8 @@ function saveRole(buttonText = 'Add') {
 function navigateToGroups() {
   cy.menu(SETTINGS_MENU_OPTION, APP_SETTINGS_MENU_OPTION);
   cy.accordion(ACCESS_CONTROL_ACCORDION_LABEL);
+  // Let the freshly loaded tree finish rendering before clicking its nodes
+  cy.contains('li.list-group-item.node-treeview-rbac_tree', GROUPS_ACCORDION_LABEL).should('be.visible');
   cy.selectAccordionItem([MANAGEIQ_REGION_ACCORDION_LABEL, GROUPS_ACCORDION_LABEL]);
 }
 
@@ -351,7 +360,7 @@ describe('Settings > Application Settings > Access Control > Roles', () => {
         checkedFeatureIds: ['0.12', '0.11'],
       });
 
-      selectToolbarOption({ option: 'Delete this Role' });
+      deleteRole();
       cy.expect_flash(flashClassMap.success, 'delete');
       cy.get('.list-group').should('not.contain', ROLE_NAME_FOR_EDIT_TEST);
     });
@@ -392,12 +401,12 @@ describe('Settings > Application Settings > Access Control > Roles', () => {
         checkedFeatureIds: ['0.12'],
       });
 
-      selectToolbarOption({ option: 'Delete this Role' });
+      deleteRole();
       cy.expect_flash(flashClassMap.success, 'delete');
       cy.get('.list-group').should('not.contain', ROLE_NAME_FOR_COPY_TEST);
 
       selectRole(ROLE_NAME_FOR_ADD_TEST);
-      selectToolbarOption({ option: 'Delete this Role' });
+      deleteRole();
       cy.expect_flash(flashClassMap.success, 'delete');
       cy.get('.list-group').should('not.contain', ROLE_NAME_FOR_ADD_TEST);
     });
@@ -433,6 +442,7 @@ describe('Settings > Application Settings > Access Control > Roles', () => {
       cy.getFormButtonByTypeWithText({ buttonText: 'Save', buttonType: 'submit' }).should('be.disabled');
 
       cy.getFormButtonByTypeWithText({ buttonText: 'Cancel' }).click({ force: true });
+      cy.expect_flash(flashClassMap.warning, 'cancelled by the user');
       selectRole(ROLE_NAME_FOR_ADD_TEST);
       assertRoleSummary({
         name: ROLE_NAME_FOR_ADD_TEST,
@@ -441,7 +451,7 @@ describe('Settings > Application Settings > Access Control > Roles', () => {
         checkedFeatureIds: ['0.12'],
       });
 
-      selectToolbarOption({ option: 'Delete this Role' });
+      deleteRole();
       cy.expect_flash(flashClassMap.success, 'delete');
       cy.get('.list-group').should('not.contain', ROLE_NAME_FOR_ADD_TEST);
     });
@@ -482,7 +492,7 @@ describe('Settings > Application Settings > Access Control > Roles', () => {
         checkedFeatureIds: ['0.12'],
       });
 
-      selectToolbarOption({ option: 'Delete this Role' });
+      deleteRole();
       cy.expect_flash(flashClassMap.success, 'delete');
       cy.get('.list-group').should('not.contain', ROLE_NAME_FOR_VALIDATION_TEST);
     });

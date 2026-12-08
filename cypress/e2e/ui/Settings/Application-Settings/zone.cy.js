@@ -227,6 +227,7 @@ describe('Automate Zone form operations: Settings > Application Settings > Setti
     addZone().then((createdZone) => {
       // Here the createdZone will have value "Zone: Test-Zone-Description",
       // which is the accordion item to be selected
+      cy.expect_flash(flashClassMap.success, FLASH_MESSAGE_ZONE_UPDATED);
       selectZoneAccordionItem(createdZone);
     });
     cy.toolbar(CONFIG_TOOLBAR_BUTTON, EDIT_ZONE_CONFIG_OPTION);
@@ -240,6 +241,7 @@ describe('Automate Zone form operations: Settings > Application Settings > Setti
     addZone().then((createdZone) => {
       // Here the createdZone will have value "Zone: Test-Zone-Description",
       // which is the accordion item to be selected
+      cy.expect_flash(flashClassMap.success, FLASH_MESSAGE_ZONE_UPDATED);
       selectZoneAccordionItem(createdZone);
     });
     cy.toolbar(CONFIG_TOOLBAR_BUTTON, EDIT_ZONE_CONFIG_OPTION);

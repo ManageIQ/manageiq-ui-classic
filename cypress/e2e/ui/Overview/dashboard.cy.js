@@ -1,6 +1,18 @@
 // Selectors
 const WIDGET_MENU_OPTION_SELECTOR = '.cds--overflow-menu-options .cds--overflow-menu-options__btn';
 
+// The widget overflow menu closes itself whenever #main-content scrolls (see widget-wrapper/index.jsx), and Cypress
+// scrolls an element into view as part of clicking it. That scroll event can land right after the menu opens and close
+// it again. Scroll the menu button into view first, then click without scrolling so opening the menu cannot scroll.
+function openWidgetMenu(getCard) {
+  getCard().find('button.widget-overflow-menu').scrollIntoView();
+  getCard().find('button.widget-overflow-menu').click({ scrollBehavior: false });
+}
+
+function clickWidgetMenuOption(optionText) {
+  cy.contains(WIDGET_MENU_OPTION_SELECTOR, optionText).click({ scrollBehavior: false });
+}
+
 function assertNoSpinnersAreRendered() {
   cy.get('body').find('.loadingSpinner').should('not.exist');
   cy.get('body').find('#spinner_div').should('not.be.visible');
@@ -36,12 +48,8 @@ describe('Overview > Dashboard Tests', () => {
 
 
   it('Minimize a widget', () => {
-    cy.get('.card-pf')
-      .eq(0)
-      .within(() => {
-        cy.get('button.widget-overflow-menu').click();
-      });
-    cy.contains(WIDGET_MENU_OPTION_SELECTOR, 'Minimize').click();
+    openWidgetMenu(() => cy.get('.card-pf').eq(0));
+    clickWidgetMenuOption('Minimize');
     cy.get('.card-pf')
       .eq(0)
       .children()
@@ -63,12 +71,8 @@ describe('Overview > Dashboard Tests', () => {
   });
 
   it('Zoom a widget', () => {
-    cy.get('.card-pf')
-      .eq(0)
-      .within(() => {
-        cy.get('button.widget-overflow-menu').click();
-      });
-    cy.contains(WIDGET_MENU_OPTION_SELECTOR, 'Zoom in').click();
+    openWidgetMenu(() => cy.get('.card-pf').eq(0));
+    clickWidgetMenuOption('Zoom in');
     cy.get('#lightbox-panel').should('have.css', 'display', 'block');
     cy.get('#zoomed_chart_div .card-pf-heading .card-pf-title').should(
       'contain',
@@ -77,10 +81,10 @@ describe('Overview > Dashboard Tests', () => {
   });
 
   it('Refresh a widget', () => {
+    openWidgetMenu(() => cy.get('.card-pf').eq(0));
     cy.get('.card-pf')
       .eq(0)
       .within(() => {
-        cy.get('button.widget-overflow-menu').click();
         cy.root()
           .children()
           .eq(1)
@@ -92,7 +96,7 @@ describe('Overview > Dashboard Tests', () => {
             );
           });
       });
-    cy.contains(WIDGET_MENU_OPTION_SELECTOR, 'Refresh').click();
+    clickWidgetMenuOption('Refresh');
     cy.wait('@refreshWidget').then((refreshWidgetResponse) => {
       expect([200, 304]).to.include(refreshWidgetResponse.response.statusCode);
     });
@@ -133,12 +137,10 @@ describe('Overview > Dashboard Tests', () => {
         expect(newCards).to.include(newCard);
 
         // Find and click the widget that was just added
-        cy.contains('.card-pf', newCard).within(() => {
-          cy.get('button.widget-overflow-menu').click();
-        });
+        openWidgetMenu(() => cy.contains('.card-pf', newCard));
         cy.contains(WIDGET_MENU_OPTION_SELECTOR, 'Remove Widget')
           .should('be.visible')
-          .click();
+          .click({ scrollBehavior: false });
       });
 
       // Interact with the modal
@@ -182,10 +184,10 @@ describe('Overview > Dashboard Tests', () => {
         .its('length')
         .should('eq', defaultCards.length + 1);
 
-      cy.on('window:confirm', (text) => {
-        expect(text).to.contain("reset this Dashboard's Widgets to the defaults");
+      cy.expect_browser_confirm_with_text({
+        containsText: "reset this Dashboard's Widgets to the defaults",
+        confirmTriggerFn: () => cy.get('#reset-dashboard-button').should('be.visible').click(),
       });
-      cy.get('#reset-dashboard-button').should('be.visible').click();
 
       cy.wait('@resetWidgets');
       cy.wait('@dashboardReload').then(() => {
