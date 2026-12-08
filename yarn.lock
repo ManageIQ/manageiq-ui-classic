@@ -1998,8 +1998,8 @@ __metadata:
   linkType: hard
 
 "@data-driven-forms/react-form-renderer@npm:^4.1.10, @data-driven-forms/react-form-renderer@npm:~4.2.0":
-  version: 4.2.0
-  resolution: "@data-driven-forms/react-form-renderer@npm:4.2.0"
+  version: 4.2.3
+  resolution: "@data-driven-forms/react-form-renderer@npm:4.2.3"
   dependencies:
     final-form: "npm:^5.0.1"
     final-form-arrays: "npm:^4.0.1"
@@ -2009,7 +2009,7 @@ __metadata:
   peerDependencies:
     react: ^17.0.2 || ^18.0.0 || ^19.0.0
     react-dom: ^17.0.2 || ^18.0.0 || ^19.0.0
-  checksum: 10/2a7746de51996a5c9089f0f755c9870f8329037edf6c5b9bd16df8039604fad3bc2b621f0370ac4296d7e99b9b352c69047fd233137915fd667fbf3be210a6d9
+  checksum: 10/c5e51f70fcd6d284c0410b38586c10cc592b9bcaa0e6cfaa4f0a10f7d87c02a23a9ef052a349eee671f980fba981c7d1c0bccd261b7196a582e0a29a7e939f07
   languageName: node
   linkType: hard
 
