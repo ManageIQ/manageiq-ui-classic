@@ -1612,22 +1612,22 @@ __metadata:
   linkType: hard
 
 "@carbon/charts-react@npm:~1.27.3":
-  version: 1.27.27
-  resolution: "@carbon/charts-react@npm:1.27.27"
+  version: 1.27.28
+  resolution: "@carbon/charts-react@npm:1.27.28"
   dependencies:
-    "@carbon/charts": "npm:1.27.27"
+    "@carbon/charts": "npm:1.27.28"
     "@carbon/icons-react": "npm:^11.64.0"
     "@ibm/telemetry-js": "npm:^1.9.1"
   peerDependencies:
     react: ^16.8.6 || ^17.0.1 || ^18.2.0 || ^19.0.0
     react-dom: ^16.8.6 || ^17.0.1 || ^18.2.0 || ^19.0.0
-  checksum: 10/750aedec69e029b1590e7335e7dcda87e60017c1a2ae0eae656d4d13141dc5566b6dc17d2a41753cd0410cf3c270d71c29de54aba91f56a0c95f03a9e9a3caf4
+  checksum: 10/e0be189c62da8b21c596b8078576ab152e99f9dcf8eca3b6796ad56cb995358cd5fd2157018df4a82f41acfac314aa5517e32e4d25b48860c08f82530c2a8f1c
   languageName: node
   linkType: hard
 
-"@carbon/charts@npm:1.27.27":
-  version: 1.27.27
-  resolution: "@carbon/charts@npm:1.27.27"
+"@carbon/charts@npm:1.27.28":
+  version: 1.27.28
+  resolution: "@carbon/charts@npm:1.27.28"
   dependencies:
     "@carbon/colors": "npm:^11.37.0"
     "@carbon/utils-position": "npm:^1.3.0"
@@ -1638,12 +1638,12 @@ __metadata:
     d3-cloud: "npm:^1.2.7"
     d3-sankey: "npm:^0.12.3"
     date-fns: "npm:^4.1.0"
-    dompurify: "npm:^3.4.16"
+    dompurify: "npm:^3.5.1"
     html-to-image: "npm:1.11.11"
     lodash-es: "npm:^4.18.0"
     topojson-client: "npm:^3.1.0"
     tslib: "npm:^2.8.1"
-  checksum: 10/c456946253da8ad204c4c44be6c5e433d62de5a0ef12059edd1d4a0a9c2368058096acffe5466eb049370345024670ede6edd94414e80cbb1a0be73bfae77b61
+  checksum: 10/e9665f49113787d0dbf1a44edccfb803d6923905ba86b37a5e4f7b474d26d8bbc44ed7bc101bf428c1639dc5541b44919d0b1fbfcc89af595ceaddad2ff368b4
   languageName: node
   linkType: hard
 
@@ -7392,7 +7392,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dompurify@npm:^3.4.16, dompurify@npm:^3.4.18":
+"dompurify@npm:^3.4.18, dompurify@npm:^3.5.1":
   version: 3.5.1
   resolution: "dompurify@npm:3.5.1"
   dependencies:
