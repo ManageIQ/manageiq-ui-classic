@@ -7829,12 +7829,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-angular@npm:~5.0.0":
-  version: 5.0.0
-  resolution: "eslint-plugin-angular@npm:5.0.0"
+"eslint-plugin-angular@npm:~5.1.0":
+  version: 5.1.0
+  resolution: "eslint-plugin-angular@npm:5.1.0"
   peerDependencies:
-    eslint: ^9.32.0
-  checksum: 10/fc9a7a2b87e8cc82a7241fc1dad0e6ea2713a63f6d7c1ca9acaa58366d25513a91bd628f4b4a1416733228d28a5250207aa2f05526bb3b71f154d355a4ab302b
+    eslint: ^9.32.0 || ^10.0.0
+  checksum: 10/8e1a506fe1685444742ad8ab173b156056e2abf160d0fadf615bf14b094e0caeb261c088dfa3a622338202943fcf0f4d177450de0f7ccdd30c82296bb7561c96
   languageName: node
   linkType: hard
 
@@ -11224,7 +11224,7 @@ __metadata:
     duplicate-package-checker-webpack-plugin: "npm:~3.0.0"
     enhanced-resolve: "npm:~5.25.0"
     eslint: "npm:~9.39.0"
-    eslint-plugin-angular: "npm:~5.0.0"
+    eslint-plugin-angular: "npm:~5.1.0"
     eslint-plugin-import: "npm:~2.32.0"
     eslint-plugin-jest: "npm:~29.16.0"
     eslint-plugin-jsx-a11y: "npm:~6.10.2"
