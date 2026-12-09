@@ -1,0 +1,7 @@
+#main_div
+  - if ManageIQ::Providers::HpcManager.any?
+    = render :partial => 'layouts/gtl'
+  - else
+    = render :partial => 'layouts/empty',
+             :locals => {:add_message => _("Add an HPC Provider"),
+                         :documentation => ::Settings.docs.product_documentation_website}
