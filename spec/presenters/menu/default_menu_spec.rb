@@ -29,6 +29,21 @@ describe Menu::DefaultMenu do
     end
   end
 
+  context "hpc_menu_section" do
+    it "shows the HPC providers item" do
+      section = Menu::DefaultMenu.hpc_menu_section
+      expect(section.id).to eq(:hpc)
+      expect(section.name).to eq("HPC")
+      expect(section.items.map(&:name)).to eq(["Providers"])
+      expect(section.items.first.rbac_feature).to eq(:feature => "ems_hpc_show_list")
+    end
+
+    it "is listed in the compute section after containers" do
+      ids = Menu::DefaultMenu.compute_menu_section.items.map(&:id)
+      expect(ids.index(:hpc)).to eq(ids.index(:cnt) + 1)
+    end
+  end
+
   context "storage_menu_section" do
     let(:menu) { Menu::DefaultMenu }
 
