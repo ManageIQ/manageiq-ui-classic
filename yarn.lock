@@ -7497,13 +7497,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"enhanced-resolve@npm:~5.25.0":
-  version: 5.25.1
-  resolution: "enhanced-resolve@npm:5.25.1"
+"enhanced-resolve@npm:~5.27.0":
+  version: 5.27.2
+  resolution: "enhanced-resolve@npm:5.27.2"
   dependencies:
     graceful-fs: "npm:^4.2.4"
     tapable: "npm:^2.3.3"
-  checksum: 10/d9704d7947c7fefd40490903fe85fd461148c1219f1d27511578099c696e0f0c46bfd16c6f5d99a5c5b6c3facc25b6075f44646605a5af500139c66b3d555792
+  checksum: 10/d439d0410e0654c9372e4be44dcd3ec2f5d0d4393b0dd9c9a26667d1404f8032d1f98731d0290afa08454382b62ad799420f17cb450feca823cbc10f36403545
   languageName: node
   linkType: hard
 
@@ -11222,7 +11222,7 @@ __metadata:
     d3: "npm:^7.8.2"
     dompurify: "npm:^3.4.18"
     duplicate-package-checker-webpack-plugin: "npm:~3.0.0"
-    enhanced-resolve: "npm:~5.25.0"
+    enhanced-resolve: "npm:~5.27.0"
     eslint: "npm:~9.39.0"
     eslint-plugin-angular: "npm:~5.0.0"
     eslint-plugin-import: "npm:~2.32.0"
