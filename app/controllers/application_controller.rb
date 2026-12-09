@@ -1270,6 +1270,8 @@ class ApplicationController < ActionController::Base
       javascript_redirect(edit_ems_physical_infra_path(params[:id]))
     elsif params[:pressed] == "ems_storage_edit" && params[:id]
       javascript_redirect(edit_ems_storage_path(params[:id]))
+    elsif params[:pressed] == "ems_hpc_edit" && params[:id]
+      javascript_redirect(edit_ems_hpc_path(params[:id]))
     else
       javascript_redirect(:action => @refresh_partial, :id => @redirect_id)
     end

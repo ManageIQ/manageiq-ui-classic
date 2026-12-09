@@ -389,6 +389,7 @@ module Mixins
         if %w[
           ems_cloud_recheck_auth_status
           ems_container_recheck_auth_status
+          ems_hpc_recheck_auth_status
           ems_infra_recheck_auth_status
           ems_physical_infra_recheck_auth_status
           ems_storage_recheck_auth_status

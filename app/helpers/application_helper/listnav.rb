@@ -37,6 +37,7 @@ module ApplicationHelper
         ems_cluster
         ems_configuration
         ems_container
+        ems_hpc
         ems_infra
         ems_network
         ems_physical_infra

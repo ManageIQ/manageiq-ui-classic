@@ -257,6 +257,9 @@ module ApplicationHelper
       if controller == "ems_storage" && action == "show"
         return ems_storages_path
       end
+      if controller == "ems_hpc" && action == "show"
+        return ems_hpcs_path
+      end
 
       if request[:controller] == 'service' && view.db == 'GenericObject'
         action = 'show'
@@ -782,6 +785,7 @@ module ApplicationHelper
        ems_cluster
        ems_configuration
        ems_container
+       ems_hpc
        ems_infra
        ems_network
        ems_physical_infra
@@ -1085,6 +1089,7 @@ module ApplicationHelper
                              ems_cluster
                              ems_configuration
                              ems_container
+                             ems_hpc
                              ems_infra
                              ems_infra_dashboard
                              ems_network

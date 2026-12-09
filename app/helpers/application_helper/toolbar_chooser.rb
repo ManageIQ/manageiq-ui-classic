@@ -424,6 +424,7 @@ class ApplicationHelper::ToolbarChooser
             cloud_network
             load_balancer
             container_image_registry
+            ems_hpc
             ems_infra
             ems_physical_infra
             flavor
