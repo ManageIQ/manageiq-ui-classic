@@ -1658,7 +1658,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/feature-flags@npm:^1.12.0, @carbon/feature-flags@npm:^1.9.0":
+"@carbon/feature-flags@npm:^1.12.0":
   version: 1.12.0
   resolution: "@carbon/feature-flags@npm:1.12.0"
   dependencies:
@@ -1686,7 +1686,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/icons-react@npm:^11.64.0, @carbon/icons-react@npm:^11.88.0":
+"@carbon/icons-react@npm:^11.64.0, @carbon/icons-react@npm:^11.93.0":
   version: 11.93.0
   resolution: "@carbon/icons-react@npm:11.93.0"
   dependencies:
@@ -1699,7 +1699,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/layout@npm:^11.59.0, @carbon/layout@npm:^11.64.0":
+"@carbon/layout@npm:^11.64.0":
   version: 11.64.0
   resolution: "@carbon/layout@npm:11.64.0"
   dependencies:
@@ -1708,7 +1708,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/motion@npm:^11.52.0, @carbon/motion@npm:^11.58.0":
+"@carbon/motion@npm:^11.58.0":
   version: 11.58.0
   resolution: "@carbon/motion@npm:11.58.0"
   dependencies:
@@ -1717,26 +1717,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/react@npm:~1.116.0":
-  version: 1.116.0
-  resolution: "@carbon/react@npm:1.116.0"
+"@carbon/react@npm:~1.122.0":
+  version: 1.122.1
+  resolution: "@carbon/react@npm:1.122.1"
   dependencies:
     "@babel/runtime": "npm:^8.0.0"
-    "@carbon/feature-flags": "npm:^1.9.0"
-    "@carbon/icons-react": "npm:^11.88.0"
-    "@carbon/layout": "npm:^11.59.0"
-    "@carbon/motion": "npm:^11.52.0"
-    "@carbon/styles": "npm:^1.115.0"
-    "@carbon/utilities": "npm:^0.25.0"
+    "@carbon/feature-flags": "npm:^1.12.0"
+    "@carbon/icons-react": "npm:^11.93.0"
+    "@carbon/layout": "npm:^11.64.0"
+    "@carbon/motion": "npm:^11.58.0"
+    "@carbon/styles": "npm:^1.121.0"
+    "@carbon/utilities": "npm:^0.31.0"
     "@floating-ui/react": "npm:^0.27.4"
     "@ibm/telemetry-js": "npm:^1.5.0"
     classnames: "npm:2.5.1"
     copy-to-clipboard: "npm:^4.0.0"
-    downshift: "npm:9.4.0"
+    downshift: "npm:9.5.0"
     es-toolkit: "npm:^1.27.0"
     flatpickr: "npm:4.6.13"
     invariant: "npm:^2.2.3"
-    motion: "npm:^13.0.0"
+    motion: "npm:^14.0.0"
     prop-types: "npm:^15.8.1"
     react-fast-compare: "npm:^3.2.2"
     tabbable: "npm:^6.2.0"
@@ -1745,11 +1745,14 @@ __metadata:
     react-dom: ^16.8.6 || ^17.0.1 || ^18.2.0 || ^19.0.0
     react-is: ^16.13.1 || ^17.0.2 || ^18.3.1 || ^19.0.0
     sass: ^1.33.0
-  checksum: 10/45e6aa80a63a93d7bce9be5946a25fa830e0a0df4108a5cedefd22d668e6e662604a51085a9ddb05fda549f1890fd72929dfe24a297c8699f30919aa3837684e
+  peerDependenciesMeta:
+    sass:
+      optional: true
+  checksum: 10/f70c3186397d27323215719eec27d80d29b5adad87076e64471984825498f79e6d761b759c949792193fd9de533977cf4f0af639df2cd7a8130b99d9dc166190
   languageName: node
   linkType: hard
 
-"@carbon/styles@npm:^1.115.0":
+"@carbon/styles@npm:^1.121.0":
   version: 1.121.0
   resolution: "@carbon/styles@npm:1.121.0"
   dependencies:
@@ -1803,14 +1806,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/utilities@npm:^0.25.0":
-  version: 0.25.0
-  resolution: "@carbon/utilities@npm:0.25.0"
+"@carbon/utilities@npm:^0.31.0":
+  version: 0.31.0
+  resolution: "@carbon/utilities@npm:0.31.0"
   dependencies:
     "@ibm/telemetry-js": "npm:^1.6.1"
     "@internationalized/number": "npm:^3.6.1"
     temporal-polyfill: "npm:^1.0.4"
-  checksum: 10/f08a95f8486a74f925a96a630957ae451342fe90d55fe2972f54c90449ea359563fed890a4dedab9c6ca7917c4d47060282e5ed4e24648960b63675f3cbd0515
+  checksum: 10/1d4eaf516e2924b04d7da31c0c5814338fe130d448851677625e39e4e0403a7cefe3dfdfa20ba06d88a93dd24f942c0c50e66cf6bc8fdddb4ed62038b8da0018
   languageName: node
   linkType: hard
 
@@ -7350,9 +7353,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"downshift@npm:9.4.0":
-  version: 9.4.0
-  resolution: "downshift@npm:9.4.0"
+"downshift@npm:9.5.0":
+  version: 9.5.0
+  resolution: "downshift@npm:9.5.0"
   dependencies:
     "@babel/runtime": "npm:^7.28.6"
     compute-scroll-into-view: "npm:^3.1.1"
@@ -7361,7 +7364,7 @@ __metadata:
     tslib: "npm:^2.8.1"
   peerDependencies:
     react: ">=16.12.0"
-  checksum: 10/5beb71bd0babf7c38b2bc3066f0e49851580d96062483e4e5663f14c6a630ca3768e1c25524e7b1c8ac2787830f82688ffbb61901062fdcb06591681806e691d
+  checksum: 10/f525729a0d1a9b0f5e7a0f4624515f4a62995c6172be7a7a5eed0bef1bb947a9899739e1daadbba1aa965918ab99b08766f2275636b73f55a235a07a7aeb5ac3
   languageName: node
   linkType: hard
 
@@ -8588,22 +8591,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"framer-motion@npm:13.5.1":
-  version: 13.5.1
-  resolution: "framer-motion@npm:13.5.1"
+"framer-motion@npm:14.14.0":
+  version: 14.14.0
+  resolution: "framer-motion@npm:14.14.0"
   dependencies:
-    motion-dom: "npm:13.5.1"
-    motion-utils: "npm:13.5.0"
+    motion-dom: "npm:14.14.0"
+    motion-utils: "npm:14.7.0"
     tslib: "npm:^2.4.0"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
+    remix: ^3.1.0
   peerDependenciesMeta:
     react:
       optional: true
     react-dom:
       optional: true
-  checksum: 10/34e429d254361bd6ea55d61003078a4043da888899f93b4ecd444078fbe06ec7d7b9203703ac364ba6ce1cba5fe2616f47762a909f8dc8faad041bfdfb74d81f
+    remix:
+      optional: true
+  checksum: 10/563b51a3d9030d91362e374d32bb2a2011a27ad22795dcb5935d544ad3c9a7054a25792d4736616fcb305aec4c8ce4d9941f59cb1e1601bdcdcfcf619991aba8
   languageName: node
   linkType: hard
 
@@ -11174,7 +11180,7 @@ __metadata:
     "@babel/preset-react": "npm:~8.1.0"
     "@babel/preset-typescript": "npm:~8.1.0"
     "@carbon/charts-react": "npm:~1.27.3"
-    "@carbon/react": "npm:~1.116.0"
+    "@carbon/react": "npm:~1.122.0"
     "@data-driven-forms/carbon-component-mapper": "npm:~4.2.0"
     "@data-driven-forms/react-form-renderer": "npm:~4.2.0"
     "@eslint/js": "npm:~9.39.0"
@@ -11878,37 +11884,40 @@ __metadata:
   languageName: node
   linkType: hard
 
-"motion-dom@npm:13.5.1":
-  version: 13.5.1
-  resolution: "motion-dom@npm:13.5.1"
+"motion-dom@npm:14.14.0":
+  version: 14.14.0
+  resolution: "motion-dom@npm:14.14.0"
   dependencies:
-    motion-utils: "npm:13.5.0"
-  checksum: 10/3be9d4dd79d6e5dc7605ae5380f08eaa90e69299c465414b6646d31d99c32452dc08e4d2ddeb0e6aa1e4df0567862bd77d68804e85bd075fff178414651125f6
+    motion-utils: "npm:14.7.0"
+  checksum: 10/fdb045a3efb315ec5f9ba29767e6872dd2cb2c9c97ff8910f2ef31adeeca176312b1b8b558014bf285447559e3a431a3612b07c95813b3d69fc19fd639060ff0
   languageName: node
   linkType: hard
 
-"motion-utils@npm:13.5.0":
-  version: 13.5.0
-  resolution: "motion-utils@npm:13.5.0"
-  checksum: 10/ccdba6179ddd7b22913bb81ca4961df5218efca2d754bfe72e63c90b50ff273666cb06d83319f2299a88263b8f5779ea45ae9e7113b7c893b3515aa2970f8fb0
+"motion-utils@npm:14.7.0":
+  version: 14.7.0
+  resolution: "motion-utils@npm:14.7.0"
+  checksum: 10/411e24ba7f1bd736180a9bcf2dec92f41fc6300fa92c89e3cc6dc384e20fd2961314da2daf147750b3fc80739190f2693c7cbb696d0176905c1a9d54ad22bef6
   languageName: node
   linkType: hard
 
-"motion@npm:^13.0.0":
-  version: 13.5.1
-  resolution: "motion@npm:13.5.1"
+"motion@npm:^14.0.0":
+  version: 14.14.0
+  resolution: "motion@npm:14.14.0"
   dependencies:
-    framer-motion: "npm:13.5.1"
+    framer-motion: "npm:14.14.0"
     tslib: "npm:^2.4.0"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
+    remix: ^3.1.0
   peerDependenciesMeta:
     react:
       optional: true
     react-dom:
       optional: true
-  checksum: 10/b34cdf61f28c4566752c4781ef07fcdc915cf2ca75ffd3c43c7fca66b452d5ee9341e3759653124e744eb857dfaffb6aaa16c2ffe37408e4a43aeb52951c1a8d
+    remix:
+      optional: true
+  checksum: 10/0f20ee2faa1e677bb582449eec328e57b1f3578cd818914aff9e55ba62df784cdb41e3e8dd6974dfcb7aed2cd49294222899c3fda684c8802b8e0b88af8afdae
   languageName: node
   linkType: hard
 
