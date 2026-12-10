@@ -19,6 +19,33 @@ class VmInfraController < ApplicationController
     redirect_to(:action => 'explorer')
   end
 
+  def vm_fetch_logs
+    @record = identify_record(params[:id], VmOrTemplate)
+    return if performed?
+
+    unless @record.supports?(:fetch_logs)
+      @vm_log_output = @record.unsupported_reason(:fetch_logs)
+      render "vm_common/vm_fetch_logs" unless performed?
+      return
+    end
+
+    lines = (params[:lines] || 200).to_i.clamp(1, 2000)
+
+    @vm_log_output = begin
+      task_id = @record.fetch_logs_queue(User.current_userid, :lines => lines)
+      task = MiqTask.wait_for_taskid(task_id)
+      if task&.status_ok?
+        task.task_results
+      else
+        task&.message || _("Unable to fetch VM logs")
+      end
+    rescue => err
+      "Unable to fetch VM logs: #{err.message}"
+    end
+
+    render "vm_common/vm_fetch_logs" unless performed?
+  end
+
   private
 
   def features
@@ -96,5 +123,6 @@ class VmInfraController < ApplicationController
   feature_for_actions ['vm_protect', 'miq_template_protect'], :protect
   feature_for_actions ['vm_timeline', 'miq_template_timeline'], :tl_chooser
   feature_for_actions ['vm_perf', 'miq_template_perf'], :perf_top_chart
+  feature_for_actions ['vm_fetch_logs'], :vm_fetch_logs
   has_custom_buttons
 end
