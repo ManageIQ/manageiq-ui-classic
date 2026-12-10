@@ -163,4 +163,34 @@ describe OpsController do
       expect(response.status).to eq(200)
     end
   end
+
+  describe "#handle_bottom_cell" do
+    let(:presenter) { ExplorerPresenter.new }
+
+    before do
+      controller.instance_variable_set(:@sb, {})
+    end
+
+    it "hides form_buttons_div for schedule edit (se) when in_a_form is true" do
+      controller.instance_variable_set(:@in_a_form, true)
+      controller.send(:handle_bottom_cell, "se", presenter, {})
+      expect(presenter.for_render[:setVisibility][:form_buttons_div]).to be(false)
+    end
+
+    it "hides form_buttons_div for zone edit (ze) when in_a_form is true" do
+      controller.instance_variable_set(:@in_a_form, true)
+      controller.send(:handle_bottom_cell, "ze", presenter, {})
+      expect(presenter.for_render[:setVisibility][:form_buttons_div]).to be(false)
+    end
+  end
+
+  describe "#rebuild_toolbars" do
+    let(:presenter) { ExplorerPresenter.new }
+
+    it "does not build center toolbar when in_a_form is true" do
+      controller.instance_variable_set(:@in_a_form, true)
+      expect(controller).not_to receive(:build_toolbar)
+      controller.send(:rebuild_toolbars, presenter)
+    end
+  end
 end
