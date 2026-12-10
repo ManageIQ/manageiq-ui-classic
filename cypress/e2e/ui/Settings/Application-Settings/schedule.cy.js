@@ -192,6 +192,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
     });
 
     it('Validate visibility of elements and dynamic rendering based on dropdown changes', () => {
+      // Assert that toolbar is not rendered when add form is open
+      cy.get('#toolbar .miq-toolbar-actions').should('not.exist');
       cy.contains('h3', BASIC_INFO_SUB_HEADER).should('be.visible');
       cy.getFormLabelByForAttribute({ forValue: 'name' })
         .should('be.visible')
@@ -501,6 +503,8 @@ describe('Automate Schedule form operations: Settings > Application Settings > S
       });
 
       selectConfigMenu(EDIT_SCHEDULE_CONFIG_OPTION);
+      // Assert that toolbar is not rendered when edit form is open
+      cy.get('#toolbar .miq-toolbar-actions').should('not.exist');
       cy.getFormInputFieldByIdAndType({ inputId: 'name' })
         .clear()
         .type(EDITED_SCHEDULE_NAME);
