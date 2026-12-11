@@ -55,7 +55,7 @@ const ZoneForm = ({ recordId }) => {
 
   return !isLoading && (
     <MiqFormRenderer
-      schema={createSchema(!!recordId)}
+      schema={createSchema(!!recordId, recordId)}
       initialValues={initialValues}
       canReset={!!recordId}
       onSubmit={onSubmit}
