@@ -87,6 +87,9 @@ module Mixins
           host_aggregates
           host_initiators
           host_initiator_groups
+          hpc_jobs
+          hpc_nodes
+          hpc_queues
           volume_mappings
           hosts
           images

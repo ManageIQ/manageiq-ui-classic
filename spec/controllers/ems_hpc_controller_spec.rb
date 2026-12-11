@@ -62,6 +62,15 @@ describe EmsHpcController do
         expect(response.body).to include("Nodes")
         expect(response.body).to include("Jobs")
       end
+
+      it "renders nested hpc_nodes list" do
+        FactoryBot.create(:hpc_node, :ext_management_system => ems)
+        session[:settings] = {:default_search => 'foo', :views => {}, :perpage => {:list => 10}}
+        expect(ApplicationHelper::Toolbar::HpcNodesCenter).to receive(:definition).and_call_original
+        get :show, :params => {:id => ems.id, :display => 'hpc_nodes'}
+        expect(response.status).to eq(200)
+        expect(response).to render_template('layouts/_gtl')
+      end
     end
 
     describe "#new" do

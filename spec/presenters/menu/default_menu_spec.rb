@@ -30,12 +30,19 @@ describe Menu::DefaultMenu do
   end
 
   context "hpc_menu_section" do
-    it "shows the HPC providers item" do
+    it "shows the HPC menu items" do
       section = Menu::DefaultMenu.hpc_menu_section
       expect(section.id).to eq(:hpc)
       expect(section.name).to eq("HPC")
-      expect(section.items.map(&:name)).to eq(["Providers"])
-      expect(section.items.first.rbac_feature).to eq(:feature => "ems_hpc_show_list")
+      expect(section.items.map(&:name)).to eq(%w[Providers Queues Nodes Jobs])
+      expect(section.items.map(&:rbac_feature)).to eq(
+        [
+          {:feature => "ems_hpc_show_list"},
+          {:feature => "hpc_queue_show_list"},
+          {:feature => "hpc_node_show_list"},
+          {:feature => "hpc_job_show_list"},
+        ]
+      )
     end
 
     it "is listed in the compute section after containers" do
