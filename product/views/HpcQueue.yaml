@@ -1,0 +1,74 @@
+#
+# This is an MIQ Report configuration file
+#   Single value parameters are specified as:
+#     single_value_parm: value
+#   Multiple value parameters are specified as:
+#     multi_value_parm:
+#       - value 1
+#       - value 2
+#
+
+# Report title
+title: HPC Queues
+
+# Menu name
+name: HpcQueue
+
+# Main DB table report is based on
+db: HpcQueue
+include:
+  ext_management_system:
+    columns:
+    - name
+
+# Columns to fetch from the main table
+cols:
+- accepts_jobs
+- dispatches_jobs
+- is_default
+- max_run_time
+- name
+- priority
+
+# Included tables and columns for query performance
+include_for_find:
+  :tags: {}
+
+# Order of columns (from all tables)
+col_order:
+- name
+- ext_management_system.name
+- accepts_jobs
+- dispatches_jobs
+- is_default
+- max_run_time
+- priority
+
+# Column titles, in order
+headers:
+- Name
+- Provider
+- Accepts Jobs
+- Dispatches Jobs
+- Default
+- Max Run Time
+- Priority
+
+# Condition(s) string for the SQL query
+conditions:
+
+# Order string for the SQL query
+order: Ascending
+
+# Columns to sort the report on, in order
+sortby:
+- name
+
+# Group rows (y=yes,n=no,c=count)
+group: n
+
+# Graph type
+graph:
+
+# Dimensions of graph (1 or 2)
+dims:

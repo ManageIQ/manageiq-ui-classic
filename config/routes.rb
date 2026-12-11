@@ -2280,6 +2280,103 @@ Rails.application.routes.draw do
         save_post
     },
 
+    :ems_hpc                  => {
+      :get  => %w[
+        dialog_load
+        download_data
+        download_summary_pdf
+        edit
+        index
+        new
+        protect
+        show
+        show_list
+        tagging_edit
+      ],
+      :post => %w[
+        new
+        button
+        dynamic_checkbox_refresh
+        dynamic_radio_button_refresh
+        dynamic_text_box_refresh
+        listnav_search_selected
+        protect
+        quick_search
+        sections_field_changed
+        show
+        show_list
+        tagging_edit
+        wait_for_task
+      ] +
+        adv_search_post +
+        dialog_runner_post +
+        exp_post +
+        save_post
+    },
+
+    :hpc_queue                => {
+      :get  => %w[
+        download_data
+        download_summary_pdf
+        index
+        show
+        show_list
+        tagging_edit
+      ],
+      :post => %w[
+        button
+        listnav_search_selected
+        quick_search
+        show_list
+        tagging_edit
+      ] +
+        adv_search_post +
+        exp_post +
+        save_post
+    },
+
+    :hpc_node                 => {
+      :get  => %w[
+        download_data
+        download_summary_pdf
+        index
+        show
+        show_list
+        tagging_edit
+      ],
+      :post => %w[
+        button
+        listnav_search_selected
+        quick_search
+        show_list
+        tagging_edit
+      ] +
+        adv_search_post +
+        exp_post +
+        save_post
+    },
+
+    :hpc_job                  => {
+      :get  => %w[
+        download_data
+        download_summary_pdf
+        index
+        show
+        show_list
+        tagging_edit
+      ],
+      :post => %w[
+        button
+        listnav_search_selected
+        quick_search
+        show_list
+        tagging_edit
+      ] +
+        adv_search_post +
+        exp_post +
+        save_post
+    },
+
     :host_initiator   => {
       :get  => %w[
         download_data
@@ -3249,6 +3346,7 @@ Rails.application.routes.draw do
     ems_cloud
     ems_cloud_dashboard
     ems_container
+    ems_hpc
     ems_infra
     ems_storage_dashboard
     ems_infra_dashboard
@@ -3322,7 +3420,7 @@ Rails.application.routes.draw do
   # prevent No route matches [GET] "/favicon.ico"
   get '/favicon.ico' => 'static#favicon', :format => false
 
-  %w[ems_cloud ems_infra ems_physical_infra ems_container ems_network ems_storage].each do |resource|
+  %w[ems_cloud ems_infra ems_physical_infra ems_container ems_network ems_storage ems_hpc].each do |resource|
     resources(resource.to_sym, :as => resource.pluralize.to_sym, :except => %i[create update destroy])
   end
   # rubocop:enable Layout/HashAlignment

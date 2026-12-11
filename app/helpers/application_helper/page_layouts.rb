@@ -74,6 +74,7 @@ module ApplicationHelper::PageLayouts
     %w[
       ems_cloud
       ems_container
+      ems_hpc
       ems_infra
       ems_network
       ems_physical_infra
@@ -199,6 +200,10 @@ module ApplicationHelper::PageLayouts
       ems_cluster
       ems_configuration
       ems_container
+      ems_hpc
+      hpc_job
+      hpc_node
+      hpc_queue
       ems_infra
       ems_network
       ems_physical_infra

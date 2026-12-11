@@ -26,6 +26,7 @@ module Menu
           infrastructure_menu_section,
           physical_infrastructure_menu_section,
           container_menu_section,
+          hpc_menu_section,
         ])
       end
 
@@ -130,6 +131,16 @@ module Menu
           Menu::Item.new('container_image_registry', N_('Image Registries'),    'container_image_registry', {:feature => 'container_image_registry_show_list'},        '/container_image_registry/show_list'),
           Menu::Item.new('container_image',          N_('Container Images'),    'container_image',          {:feature => 'container_image_show_list'},                 '/container_image/show_list'),
           Menu::Item.new('container_template',       N_('Container Templates'), 'container_template',       {:feature => 'container_template_show_list'},              '/container_template/show_list'),
+        ])
+      end
+
+      # Menu placement is pending maintainer review; keep this isolated so it is easy to move.
+      def hpc_menu_section
+        Menu::Section.new(:hpc, N_("HPC"), nil, [
+          Menu::Item.new('ems_hpc',   N_('Providers'), 'ems_hpc',   {:feature => 'ems_hpc_show_list'},   '/ems_hpc/show_list'),
+          Menu::Item.new('hpc_queue', N_('Queues'),    'hpc_queue', {:feature => 'hpc_queue_show_list'}, '/hpc_queue/show_list'),
+          Menu::Item.new('hpc_node',  N_('Nodes'),     'hpc_node',  {:feature => 'hpc_node_show_list'},  '/hpc_node/show_list'),
+          Menu::Item.new('hpc_job',   N_('Jobs'),      'hpc_job',   {:feature => 'hpc_job_show_list'},   '/hpc_job/show_list'),
         ])
       end
 
