@@ -22,6 +22,15 @@ class EmsHpcController < ApplicationController
     _('HPC Providers')
   end
 
+  def new
+    assert_privileges("#{permission_prefix}_new")
+    @ems = model.new
+    @in_a_form = true
+    session[:changed] = nil
+    drop_breadcrumb(:name => _("Add New HPC Provider"),
+                    :url  => "/#{controller_name}/new")
+  end
+
   # Show the main MS list view
   def show_list
     opts = {:layout => "ems_hpc", :model => model}
