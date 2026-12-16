@@ -19,15 +19,13 @@ describe('Login / Logout', () => {
     cy.intercept('GET', '/dashboard/logout').as('get');
     cy.get('#menu_item_logout').click();
 
-    cy.get('@get').then((getCall) => {
+    cy.wait('@get').then((getCall) => {
       expect(getCall.state).to.equal('Complete');
       expect(getCall.response).to.include({
         statusCode: 302,
       });
     });
 
-    cy.url().then((url) => {
-      expect(url).to.equal('http://localhost:3000/');
-    });
+    cy.url().should('eq', 'http://localhost:3000/');
   });
 });
