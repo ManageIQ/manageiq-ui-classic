@@ -306,6 +306,17 @@ const GtlView = ({
   const [state, dispatch] = useReducer(gtlReducer, initState);
 
   useEffect(() => {
+    if (window?.ManageIQ) {
+      window.ManageIQ.gridChecks = Array.isArray(records) ? [...records] : [];
+    }
+    return () => {
+      if (window?.ManageIQ) {
+        window.ManageIQ.gridChecks = [];
+      }
+    };
+  }, [records]);
+
+  useEffect(() => {
     // If id is explorer_wide, change back to explorer to ensure search bar fits on the same line of the page.
     if (document.getElementById('explorer_wide')) {
       document.getElementById('explorer_wide').setAttribute('id', 'explorer');
