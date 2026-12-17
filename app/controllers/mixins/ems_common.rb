@@ -87,6 +87,9 @@ module Mixins
           host_aggregates
           host_initiators
           host_initiator_groups
+          hpc_jobs
+          hpc_nodes
+          hpc_queues
           volume_mappings
           hosts
           images
@@ -389,6 +392,7 @@ module Mixins
         if %w[
           ems_cloud_recheck_auth_status
           ems_container_recheck_auth_status
+          ems_hpc_recheck_auth_status
           ems_infra_recheck_auth_status
           ems_physical_infra_recheck_auth_status
           ems_storage_recheck_auth_status

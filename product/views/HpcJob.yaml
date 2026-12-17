@@ -1,0 +1,80 @@
+#
+# This is an MIQ Report configuration file
+#   Single value parameters are specified as:
+#     single_value_parm: value
+#   Multiple value parameters are specified as:
+#     multi_value_parm:
+#       - value 1
+#       - value 2
+#
+
+# Report title
+title: HPC Jobs
+
+# Menu name
+name: HpcJob
+
+# Main DB table report is based on
+db: HpcJob
+include:
+  ext_management_system:
+    columns:
+    - name
+  hpc_queue:
+    columns:
+    - name
+
+# Columns to fetch from the main table
+cols:
+- ems_ref
+- name
+- requested_cpus
+- started_on
+- state
+- submitted_on
+- user_name
+
+# Included tables and columns for query performance
+include_for_find:
+  :tags: {}
+
+# Order of columns (from all tables)
+col_order:
+- ems_ref
+- name
+- user_name
+- state
+- hpc_queue.name
+- requested_cpus
+- submitted_on
+- started_on
+
+# Column titles, in order
+headers:
+- Job ID
+- Name
+- User
+- State
+- Queue
+- Requested CPUs
+- Submitted On
+- Started On
+
+# Condition(s) string for the SQL query
+conditions:
+
+# Order string for the SQL query
+order: Ascending
+
+# Columns to sort the report on, in order
+sortby:
+- ems_ref
+
+# Group rows (y=yes,n=no,c=count)
+group: n
+
+# Graph type
+graph:
+
+# Dimensions of graph (1 or 2)
+dims:

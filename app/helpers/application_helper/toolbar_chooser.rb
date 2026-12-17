@@ -347,7 +347,8 @@ class ApplicationHelper::ToolbarChooser
     to_display = %w[availability_zones cloud_networks cloud_object_store_containers cloud_subnets configured_systems
                     cloud_tenants cloud_volumes cloud_volume_snapshots ems_clusters flavors floating_ips host_aggregates hosts host_initiators host_initiator_groups
                     volume_mappings network_ports network_routers network_services orchestration_stacks resource_pools
-                    security_groups security_policies security_policy_rules storages physical_storages storage_services]
+                    security_groups security_policies security_policy_rules storages physical_storages storage_services
+                    hpc_queues hpc_nodes hpc_jobs]
     to_display_center = %w[stack_orchestration_template cloud_object_store_objects generic_objects physical_servers guest_devices]
     performance_layouts = %w[vm host ems_container]
 
@@ -424,6 +425,10 @@ class ApplicationHelper::ToolbarChooser
             cloud_network
             load_balancer
             container_image_registry
+            ems_hpc
+            hpc_job
+            hpc_node
+            hpc_queue
             ems_infra
             ems_physical_infra
             flavor
