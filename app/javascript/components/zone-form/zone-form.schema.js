@@ -1,6 +1,23 @@
 import { componentTypes, validatorTypes } from '@@ddf';
+import debouncePromise from '../../helpers/promise-debounce';
+import { API } from '../../http_api';
 
-const createSchema = (edit) => ({
+export const asyncValidator = (value, zoneId) => {
+  if (!value) {
+    return Promise.reject(__('Required'));
+  }
+  return API.get(`/api/zones?expand=resources&filter[]=name=='${encodeURIComponent(value)}'`)
+    .then((response) => {
+      if (response?.resources?.find(({ id, name }) => name === value && id !== zoneId)) {
+        throw __('Name has already been taken');
+      }
+      return undefined;
+    });
+};
+
+const asyncValidatorDebounced = debouncePromise(asyncValidator);
+
+const createSchema = (edit, recordId) => ({
   fields: [
     {
       component: componentTypes.SUB_FORM,
@@ -15,6 +32,7 @@ const createSchema = (edit) => ({
           isDisabled: edit,
           isRequired: true,
           maxLength: 50,
+          validate: [(value) => asyncValidatorDebounced(value, recordId)],
         },
         {
           component: componentTypes.TEXT_FIELD,
