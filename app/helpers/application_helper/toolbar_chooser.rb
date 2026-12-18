@@ -445,6 +445,7 @@ class ApplicationHelper::ToolbarChooser
             timeline
             usage
             guest_device
+            employee
             generic_object_definition].include?(@layout)
 
         return @lastaction == 'show_list' ? "#{@layout.pluralize}_center_tb" : "#{@layout}_center_tb"

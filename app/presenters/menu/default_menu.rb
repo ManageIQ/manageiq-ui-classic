@@ -6,6 +6,7 @@ module Menu
           # user, group switcher & find are NOT part of the menu
           overview_menu_section,
           services_menu_section,
+          employee_management_menu_section,
 
           # items with Providers
           compute_menu_section,
@@ -18,6 +19,18 @@ module Menu
           settings_menu_section,
           logout_item,
         ]
+      end
+
+      def employee_management_menu_section
+        Menu::Section.new(:employee_management, N_("Employee Management"), 'carbon--UserMultiple', [
+          Menu::Item.new(
+            'employee',
+            N_('Configuration'),
+            'carbon--Settings',
+            {:feature => 'employee_show_list'},
+            '/employee/show_list'
+          ),
+       ])
       end
 
       def compute_menu_section

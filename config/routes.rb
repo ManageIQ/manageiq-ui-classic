@@ -485,6 +485,22 @@ Rails.application.routes.draw do
         exp_post +
         save_post
     },
+     :employee => {
+      :get => %w[
+        edit
+        index
+        new
+        show
+        show_list
+      ],
+      :post => %w[
+        button
+        listnav_search_selected
+        quick_search
+        show
+        show_list
+      ] + adv_search_post
+    },
 
     :cloud_tenant_dashboard      => {
       :get => %w[

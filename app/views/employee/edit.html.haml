@@ -1,0 +1,4 @@
+= render :partial => "layouts/flash_msg"
+
+.col-md-12
+  = react('EmployeeForm', {:recordId => @employee.id.to_s})

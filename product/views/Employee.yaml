@@ -1,0 +1,45 @@
+#
+# Employee report configuration
+#
+
+title: Employees
+name: Employees
+
+# Main database model
+db: Employee
+
+# Database columns
+cols:
+- employee_id
+- name
+- role
+- email
+
+include:
+
+# Display column order
+col_order:
+- employee_id
+- name
+- role
+- email
+
+# Column headings
+headers:
+- Employee ID
+- Employee Name
+- Role
+- Email
+
+conditions:
+
+order: Ascending
+
+sortby:
+- employee_id
+
+group: n
+
+graph:
+
+dims:
