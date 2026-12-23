@@ -132,7 +132,7 @@ describe('Overview > Reports Tests', () => {
       cy.get('#name').clear().type('Cypress Performance Report');
       cy.get('#title').clear().type('Cypress Performance Report Title');
 
-      // Performance model — required so Filter tab shows the Timeframe section
+      // Performance model - required so Filter tab shows the Timeframe section
       cy.get('#model option').then(($opts) => {
         const perfOpt = [...$opts].find(
           (o) => o.value && (o.value.endsWith('Performance') || o.value.endsWith('MetricsRollup'))
@@ -182,7 +182,7 @@ describe('Overview > Reports Tests', () => {
       cy.get('#model').select('VimPerformanceTrend');
       cy.wait('@availableFields');
 
-      // Trend model renders only 3 tabs — verify the correct subset
+      // Trend model renders only 3 tabs - verify the correct subset
       ['Columns', 'Filter', 'Preview'].forEach((tab) => {
         cy.contains('[role="tab"]', tab).scrollIntoView().should('be.visible');
       });

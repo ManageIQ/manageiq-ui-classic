@@ -111,7 +111,7 @@ export const PerformanceFilter = ({ formValues, formOptions }: PerfTimeframeProp
       <PerformanceTimeframe formValues={formValues} formOptions={formOptions} />
 
       <LabeledSection
-        title={__('Primary (Record) Filter — filters the %{model} table records').replace('%{model}', model)}
+        title={__('Primary (Record) Filter - filters the %{model} table records').replace('%{model}', model)}
       >
         <ExpressionEditor
           model={model}

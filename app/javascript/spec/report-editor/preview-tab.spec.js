@@ -13,7 +13,7 @@ const clickRefresh = () => fireEvent.click(screen.getByRole('button', { name: /r
 describe('PreviewTab (via ReportEditor)', () => {
   afterEach(resetFetchMock);
 
-  describe('initial state — no columns selected', () => {
+  describe('initial state - no columns selected', () => {
     it('shows "Add columns first" hint when no columns are selected', async() => {
       await openPreview();
       // Use the specific preview-tab message to disambiguate from Summary/Styling tabs
@@ -41,7 +41,7 @@ describe('PreviewTab (via ReportEditor)', () => {
     });
   });
 
-  describe('Refresh button — with columns present', () => {
+  describe('Refresh button - with columns present', () => {
     const formDataWithCols = makeFormData({
       report: {
         col_order: ['Vm-name'],

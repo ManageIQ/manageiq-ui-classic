@@ -62,7 +62,7 @@ describe('StylingTab (via ReportEditor)', () => {
 
   it('renders an accordion item per column', async() => {
     await openStyling();
-    // Accordion renders column names — both appear in the DOM (also in selects)
+    // Accordion renders column names - both appear in the DOM (also in selects)
     expect(screen.getAllByText('Name').length).toBeGreaterThan(0);
     expect(screen.getAllByText('CPUs').length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'Name' })).toBeInTheDocument();

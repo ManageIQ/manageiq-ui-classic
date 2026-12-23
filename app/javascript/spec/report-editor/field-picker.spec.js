@@ -90,7 +90,7 @@ describe('FieldPicker (via ReportEditor)', () => {
     renderEditor({ recordId: '42' });
     await waitFor(() => expect(screen.getAllByRole('option').length).toBeGreaterThan(0));
 
-    // Change the model select to Host — this should trigger the confirmation modal
+    // Change the model select to Host - this should trigger the confirmation modal
     const modelSelect = document.getElementById('model');
     fireEvent.change(modelSelect, { target: { value: 'Host' } });
 
@@ -265,7 +265,7 @@ describe('FieldPicker (via ReportEditor)', () => {
     renderEditor();
 
     await waitFor(() => expect(screen.getByText('Available fields')).toBeInTheDocument());
-    expect(screen.queryByText('Loading available fields…')).not.toBeInTheDocument();
+    expect(screen.queryByText('Loading available fields...')).not.toBeInTheDocument();
     expect(screen.getByText('No fields selected yet.')).toBeInTheDocument();
   });
 
@@ -311,7 +311,7 @@ describe('FieldPicker (via ReportEditor)', () => {
   });
 });
 
-describe('FieldPicker — header pre-fill', () => {
+describe('FieldPicker - header pre-fill', () => {
   afterEach(resetFetchMock);
 
   it('pre-fills column header with the field label when a new field is added', async() => {
