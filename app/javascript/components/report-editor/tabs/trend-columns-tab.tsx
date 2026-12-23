@@ -100,7 +100,7 @@ const TrendColumnsTab = (props: UseFieldApiConfig) => {
     <div className="report-editor-trend-columns">
       <FormRow label={__('Trending for')}>
         {fieldsLoading ? (
-          <Loading small withOverlay={false} description={__('Loading trend fields…')} />
+          <Loading small withOverlay={false} description={__('Loading trend fields...')} />
         ) : (
           <Select
             id="trend_col"

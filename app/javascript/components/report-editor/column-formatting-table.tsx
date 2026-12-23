@@ -74,7 +74,7 @@ const ColumnFormattingTable = (props: UseFieldApiConfig) => {
                 const fieldMeta = (fieldMetadata || {})[fieldId] || {};
                 const formats = fieldMeta.available_formats || [];
                 const { key, ...rowProps } = getRowProps({ row });
-                // Read live values from colOptions directly — DataTable's internal
+                // Read live values from colOptions directly - DataTable's internal
                 // row state is stale after an onChange, so we bypass cell.value
                 const headerVal = colOptions[fieldId]?.header ?? '';
                 const formatVal = colOptions[fieldId]?.format ?? '';

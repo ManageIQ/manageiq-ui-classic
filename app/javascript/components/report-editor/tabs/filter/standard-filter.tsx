@@ -33,7 +33,7 @@ const StandardFilter = ({ formValues, formOptions }: StandardFilterProps) => {
     recordTagCacheRefObj.current = tagValuesCache;
     const initial = (formOptions.getState().values as ReportFormValues).record_filter;
     if (initial && (initial as Record<string, unknown>).combinator === undefined) {
-      // It's a MiqExpression hash (not yet touched by the user) — render it directly.
+      // It's a MiqExpression hash (not yet touched by the user) - render it directly.
       const tagMap = tagValuesCache ? tagValuesCache.current : new Map();
       setRecordPreview(miqExpressionToHuman(initial, labelMap, tagMap));
     }
@@ -76,7 +76,7 @@ const StandardFilter = ({ formValues, formOptions }: StandardFilterProps) => {
   return (
     <>
       <LabeledSection
-        title={__('Record Filter — filters the %{model} table records').replace('%{model}', model)}
+        title={__('Record Filter - filters the %{model} table records').replace('%{model}', model)}
       >
         <ExpressionEditor
           model={model}
@@ -94,7 +94,7 @@ const StandardFilter = ({ formValues, formOptions }: StandardFilterProps) => {
       </LabeledSection>
 
       {hasPluralColumns && (
-        <LabeledSection title={__('Display Filter — filters rows based on child table fields')}>
+        <LabeledSection title={__('Display Filter - filters rows based on child table fields')}>
           <ExpressionEditor
             model={model}
             value={formValues.display_filter || null}

@@ -184,7 +184,7 @@ const ChargebackFilter = ({ formValues, formOptions, model }: ChargebackFilterPr
   );
 
   if (loading) {
-    return <Loading small withOverlay={false} description={__('Loading chargeback options…')} />;
+    return <Loading small withOverlay={false} description={__('Loading chargeback options...')} />;
   }
   if (error) {
     return <InlineNotification kind="error" title={error} hideCloseButton />;

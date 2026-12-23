@@ -49,7 +49,7 @@ describe('ColumnFormattingTable (via ReportEditor)', () => {
   it('renders a table row for each selected column', async() => {
     renderEditor();
     await waitFor(() => expect(screen.getByText('Column headers and formatting')).toBeInTheDocument());
-    // Column cells appear as <td> — use getAllByText since the label may also appear in selects
+    // Column cells appear as <td> - use getAllByText since the label may also appear in selects
     expect(screen.getAllByText('Name').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Power State').length).toBeGreaterThan(0);
     const table = screen.getByRole('table');

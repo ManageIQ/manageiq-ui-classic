@@ -168,7 +168,7 @@ const FieldPicker = (props: UseFieldApiConfig) => {
 
       <div className="report-editor-field-picker__multiselect">
         {fieldsLoading ? (
-          <Loading small withOverlay={false} description={__('Loading available fields…')} />
+          <Loading small withOverlay={false} description={__('Loading available fields...')} />
         ) : (
           <FilterableMultiSelect
             key={pickerKey}
@@ -226,7 +226,7 @@ const FieldPicker = (props: UseFieldApiConfig) => {
         {colOrder.length > 0 ? (
           <SortableList
             input={{ value: colOrder, onChange: handleReorder as () => void }}
-            helperText={__('Drag to reorder · click × to remove')}
+            helperText={__('Drag to reorder | click x to remove')}
             labelMap={Object.fromEntries(items.map(({ id, label }) => [id, label]))}
             onRemove={handleRemove}
           />
