@@ -4764,9 +4764,9 @@ __metadata:
   linkType: hard
 
 "angular-animate@npm:@brickhouse-tech/angular-lts@^1.10.4, angular-sanitize@npm:@brickhouse-tech/angular-lts@^1.10.4, angular@npm:@brickhouse-tech/angular-lts@^1.10.4":
-  version: 1.10.16
-  resolution: "@brickhouse-tech/angular-lts@npm:1.10.16"
-  checksum: 10/14ab8b88cf042c97cefc374d8191c81b688b0cf6fcda659c4ee23e9bc7ed5a911ce283176d815ed200abf8d9b9eeec02c430c4395684e9f374c8470a8b3d6e2b
+  version: 1.10.20
+  resolution: "@brickhouse-tech/angular-lts@npm:1.10.20"
+  checksum: 10/f427ae8d74a95f63f1a4c80a7fe8d2abb151864bc7755f09b1f169db5e921dc00219de73cbd766510b21c225d3940f6e60f6756b6a3b21350d070e5c520f5b3e
   languageName: node
   linkType: hard
 
