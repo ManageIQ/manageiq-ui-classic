@@ -696,7 +696,7 @@ class OpsController < ApplicationController
       if @pages
         presenter.hide(:form_buttons_div)
       elsif @in_a_form
-        if ["ze"].include?(nodetype)
+        if %w[ze se].include?(nodetype)
           presenter.hide(:form_buttons_div)
         else
           presenter.update(:form_buttons_div, r[:partial => "layouts/x_edit_buttons", :locals => locals])

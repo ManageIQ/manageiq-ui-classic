@@ -261,4 +261,32 @@ describe OpsController do
       include_examples "creates queue items", "The selected Schedules have been queued to run"
     end
   end
+
+  describe "#schedule_build_edit_screen" do
+    before do
+      controller.instance_variable_set(:@settings, {})
+    end
+
+    it "sets @in_a_form to true" do
+      controller.send(:schedule_build_edit_screen)
+      expect(controller.instance_variable_get(:@in_a_form)).to be(true)
+    end
+  end
+
+  describe "#schedule_edit" do
+    let(:user) { FactoryBot.create(:user_admin) }
+
+    before do
+      EvmSpecHelper.local_miq_server
+      login_as(user, :stub_controller => true)
+      controller.instance_variable_set(:@settings, {})
+    end
+
+    it "sets @in_a_form to true when entering add schedule form" do
+      allow(controller).to receive(:replace_right_cell)
+      controller.params = {:typ => "new"}
+      controller.send(:schedule_edit)
+      expect(controller.instance_variable_get(:@in_a_form)).to be(true)
+    end
+  end
 end

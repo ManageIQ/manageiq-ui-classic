@@ -93,6 +93,12 @@ export type SelectType = BaseFieldType & {
   initializeOnMount?: boolean;
   key?: string;
   clearOnUnmount?: boolean;
+  FieldProps?: {
+    isEqual?: (
+      a: string | number | boolean,
+      b: string | number | boolean
+    ) => boolean;
+  };
 };
 
 export type CheckboxType = BaseFieldType & {

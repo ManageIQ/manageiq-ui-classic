@@ -315,8 +315,16 @@ exports[`Schedule form component should render edit form when filter_type is not
                 class="cds--select-input"
                 id="filter_value"
                 name="filter_value"
-                title=""
-              />
+                title="<Choose>"
+              >
+                <option
+                  class="cds--select-option"
+                  label="<Choose>"
+                  value=""
+                >
+                  &lt;Choose&gt;
+                </option>
+              </select>
               <svg
                 aria-hidden="true"
                 class="cds--select__arrow"
@@ -1131,14 +1139,16 @@ exports[`Schedule form component should render edit form when filter_type is not
       class="cds--btn-set"
     >
       <button
-        class="cds--btn cds--btn--primary"
+        class="cds--btn cds--btn--primary cds--btn--disabled"
+        disabled=""
         type="submit"
         variant="primary"
       >
         Save
       </button>
       <button
-        class="cds--btn cds--btn--secondary"
+        class="cds--btn cds--btn--secondary cds--btn--disabled"
+        disabled=""
         type="button"
       >
         Reset
@@ -1438,8 +1448,16 @@ exports[`Schedule form component should render edit form when filter_type is nul
                 class="cds--select-input"
                 id="filter_value"
                 name="filter_value"
-                title=""
-              />
+                title="<Choose>"
+              >
+                <option
+                  class="cds--select-option"
+                  label="<Choose>"
+                  value=""
+                >
+                  &lt;Choose&gt;
+                </option>
+              </select>
               <svg
                 aria-hidden="true"
                 class="cds--select__arrow"
@@ -2732,14 +2750,16 @@ exports[`Schedule form component should render edit form when filter_type is nul
       class="cds--btn-set"
     >
       <button
-        class="cds--btn cds--btn--primary"
+        class="cds--btn cds--btn--primary cds--btn--disabled"
+        disabled=""
         type="submit"
         variant="primary"
       >
         Save
       </button>
       <button
-        class="cds--btn cds--btn--secondary"
+        class="cds--btn cds--btn--secondary cds--btn--disabled"
+        disabled=""
         type="button"
       >
         Reset
@@ -3070,8 +3090,16 @@ exports[`Schedule form component should render schedule add form 1`] = `
                 class="cds--select-input"
                 id="filter_value"
                 name="filter_value"
-                title=""
-              />
+                title="<Choose>"
+              >
+                <option
+                  class="cds--select-option"
+                  label="<Choose>"
+                  value=""
+                >
+                  &lt;Choose&gt;
+                </option>
+              </select>
               <svg
                 aria-hidden="true"
                 class="cds--select__arrow"

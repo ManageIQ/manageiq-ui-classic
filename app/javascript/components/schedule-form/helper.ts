@@ -96,8 +96,11 @@ export const actionChange = (
   value: string,
   filterOptions: FilterOptionType[],
   setData: Dispatch<SetStateAction<FormState>>,
-  data: FormState
+  data: FormState,
+  changeFormValue?: (name: string, value: string) => void
 ): void => {
+  // DDF also fires `onChange` on initial load with the saved value; only a real change must reset the Filter.
+  const isUserChange = data.initialValues.action_typ !== value;
   data.initialValues.action_typ = value;
   if (isAutomation(value)) {
     Promise.all([
@@ -129,6 +132,12 @@ export const actionChange = (
     });
   } else {
     data.initialValues.filter_typ = scheduleConst.all;
+    if (isUserChange) {
+      data.filterValue = '';
+      // Reset the live Filter value, otherwise it keeps the previous selection while the Filter Item stays hidden.
+      changeFormValue?.('filter_typ', scheduleConst.all);
+      changeFormValue?.('filter_value', '');
+    }
     setData({
       ...data,
       displayFields: {
@@ -141,6 +150,7 @@ export const actionChange = (
       options: {
         ...data.options,
         subAction: getSubActionOptions(value, filterOptions),
+        ...(isUserChange && { target: [] }),
       },
     });
   }
