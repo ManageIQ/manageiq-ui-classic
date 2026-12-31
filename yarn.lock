@@ -2339,6 +2339,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@isaacs/nonrecursive-glob-match@npm:^1.1.14":
+  version: 1.1.14
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.14"
+  checksum: 10/2b1fb09e8cfd78bf529dfe0b53bcfeac5a71b17b4d21d12ce06af5e0da0d7ca2b26b71644d5ed25e54c18cac3dc8290b8425c5e7c644fd52c07d5e7771460c5a
+  languageName: node
+  linkType: hard
+
 "@istanbuljs/load-nyc-config@npm:^1.0.0":
   version: 1.1.0
   resolution: "@istanbuljs/load-nyc-config@npm:1.1.0"
@@ -5563,6 +5570,15 @@ __metadata:
   dependencies:
     balanced-match: "npm:^4.0.2"
   checksum: 10/798bab75e7fa25ca995e00cdc950a764e30f6343e42fd6c635442735a66220c34d5f7876f1fd0c574b34f159817c4d7d0aace03f80cf586bcbe29bacfe92f3c7
+  languageName: node
+  linkType: hard
+
+"brace-expansion@npm:^5.1.6":
+  version: 5.1.6
+  resolution: "brace-expansion@npm:5.1.6"
+  dependencies:
+    balanced-match: "npm:^4.0.2"
+  checksum: 10/866be7cd4fb312524ff1da81d618c05c69b71c91971482584e9957a9c6b935c1426e68aba845e486b61654122ed8e4284eb8783c9623355840c8d506049997d6
   languageName: node
   linkType: hard
 
@@ -8867,14 +8883,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:~14.0.6":
-  version: 14.0.9
-  resolution: "glob@npm:14.0.9"
+"glob@npm:~15.0.0":
+  version: 15.0.20
+  resolution: "glob@npm:15.0.20"
   dependencies:
-    minimatch: "npm:^11.0.8"
-    minipass: "npm:^7.1.3"
-    path-scurry: "npm:^3.0.0"
-  checksum: 10/4901bf7141a9ffc80d67f0700e74ae2c590aefb0742ff32ef1bd141da09d715be341d9d7d604befe3d2e8cdd83aeb56860b6efc26d79dc9a800c5b8d07025614
+    minimatch: "npm:^11.0.31"
+    path-scurry: "npm:^4.1.8"
+  checksum: 10/753098a84a2a8d36eb2960d7ffbcc2d6dea8ecdd85643eba6dfce8555978ea5e5d08a87dbd668add9024e6d71d527bb535d4b14d61d8c817bdf624a6b7112a21
   languageName: node
   linkType: hard
 
@@ -11075,13 +11090,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lru-cache@npm:^11.0.0":
-  version: 11.5.4
-  resolution: "lru-cache@npm:11.5.4"
-  checksum: 10/a70413a0d8da497320a3a74fe3080d3dc2cd59dfe76db8cee921ee6d36fe820a0f27fc3fda765fb34aa6d11271d7acb0df337f17ff60581a611301d95d713e12
-  languageName: node
-  linkType: hard
-
 "lru-cache@npm:^5.1.1":
   version: 5.1.1
   resolution: "lru-cache@npm:5.1.1"
@@ -11217,7 +11225,7 @@ __metadata:
     fetch-mock: "npm:^12.0.0"
     file-loader: "npm:~6.2.0"
     fork-ts-checker-webpack-plugin: "npm:^6.5.3"
-    glob: "npm:~14.0.6"
+    glob: "npm:~15.0.0"
     identity-obj-proxy: "npm:^3.0.0"
     jasmine-jquery: "npm:~2.1.1"
     jed: "npm:^1.1.1"
@@ -11714,13 +11722,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.1, minimatch@npm:^11.0.8, minimatch@npm:~11.0.10":
+"minimatch@npm:^11.0.1, minimatch@npm:~11.0.10":
   version: 11.0.13
   resolution: "minimatch@npm:11.0.13"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
     brace-expansion: "npm:^5.0.12"
   checksum: 10/346d13e4cfe73ea23a0f4a83923ed43e1c9e7cf2e64fa5c1d39fc95626a8cbf95735bc95fab6d40c19f047701224b7070317518ef972edd0e617ad2439618bd4
+  languageName: node
+  linkType: hard
+
+"minimatch@npm:^11.0.31":
+  version: 11.0.31
+  resolution: "minimatch@npm:11.0.31"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.14"
+    brace-expansion: "npm:^5.1.6"
+  checksum: 10/5b2d14f1efad775828726be9703d6631a3423b22f8a76b58e582798e527b8df5352d7404ba17bf9ef0223b73888b66a9fcec91f9d954852f5433a1d905c23bb4
   languageName: node
   linkType: hard
 
@@ -11773,13 +11791,6 @@ __metadata:
   dependencies:
     yallist: "npm:^4.0.0"
   checksum: 10/a5c6ef069f70d9a524d3428af39f2b117ff8cd84172e19b754e7264a33df460873e6eb3d6e55758531580970de50ae950c496256bb4ad3691a2974cddff189f0
-  languageName: node
-  linkType: hard
-
-"minipass@npm:^7.1.2, minipass@npm:^7.1.3":
-  version: 7.1.3
-  resolution: "minipass@npm:7.1.3"
-  checksum: 10/175e4d5e20980c3cd316ae82d2c031c42f6c746467d8b1905b51060a0ba4461441a0c25bb67c025fd9617f9a3873e152c7b543c6b5ac83a1846be8ade80dffd6
   languageName: node
   linkType: hard
 
@@ -12463,13 +12474,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"path-scurry@npm:^3.0.0":
-  version: 3.0.3
-  resolution: "path-scurry@npm:3.0.3"
-  dependencies:
-    lru-cache: "npm:^11.0.0"
-    minipass: "npm:^7.1.2"
-  checksum: 10/abbed2962f9e3e666c644d8b23d8250bd6a29140e55236f126f95c1d193bab5f949b1bb910712c4cec57ae4d438af7e66daacb119af297f00e44b9e5d77bb6b2
+"path-scurry@npm:^4.1.8":
+  version: 4.1.8
+  resolution: "path-scurry@npm:4.1.8"
+  checksum: 10/18b09199bfc4f947b00cf81c824a011bdc59d797ad7360f4cbaf45966a42f6a8c359a22f84e700fc2c91ee177bec9b6ae583f1cd433040848fdaf16f4bf5165f
   languageName: node
   linkType: hard
 
