@@ -757,12 +757,6 @@ function generateAddFormValidationTests(providerConfig, testOptions = {}) {
       }
 
       // Delete
-      // FIXME: remove this block once bug is fixed
-      // Bug: After refresh, config option other than add remains disabled and requires any action to be performed to enable it back
-      /* ==================================================================== */
-      cy.toolbar('Configuration', 'Add a New Cloud Provider');
-      cy.getFormButtonByTypeWithText({ buttonText: 'Cancel' }).click();
-      /* ==================================================================== */
       selectProviderAndDeleteWithOptionalFlashMessage({
         createdProviderName: nameValue,
         assertDeleteFlashMessage: true,
